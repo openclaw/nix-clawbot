@@ -30,6 +30,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            /flake.lock
+            /scripts/check-flake-lock-owners.sh
+            /scripts/allowed-flake-lock-owners.txt
+          sparse-checkout-cone-mode: false
 
       - name: Verify flake.lock owners
         run: scripts/check-flake-lock-owners.sh
