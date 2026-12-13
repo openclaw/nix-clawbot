@@ -90,7 +90,7 @@ let
               default = [ ];
             };
             users = lib.mkOption {
-              type = lib.types.attrs;
+              type = lib.types.attrsOf lib.types.anything;
               default = { };
             };
             systemd = lib.mkOption {
@@ -186,6 +186,22 @@ let
     else
       "ok";
 
+  nixosServicePathUserPackagesEval = nixosQmdEval {
+    createUser = true;
+    servicePath = [ openclawLib.qmdPackage ];
+  };
+  nixosServicePathUserPackagesCheck =
+    if
+      !(lib.elem openclawLib.qmdPackage (
+        nixosServicePathUserPackagesEval.config.users.users.openclaw.packages or [ ]
+      ))
+    then
+      throw "NixOS gateway must expose servicePath packages in users.users.<user>.packages when createUser is enabled."
+    else if (nixosQmdExplicitEval.config.users.users or { }) ? openclaw then
+      throw "NixOS gateway must not declare users.users.<user> when createUser is false."
+    else
+      "ok";
+
 in
 {
   inherit
@@ -197,5 +213,6 @@ in
     nixosQmdExplicitCheck
     nixosEnvironmentCheck
     nixosExecDelegationCheck
+    nixosServicePathUserPackagesCheck
     ;
 }
