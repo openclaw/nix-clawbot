@@ -141,7 +141,7 @@ in
     servicePath = mkOption {
       type = types.listOf types.package;
       default = [ ];
-      description = "Extra packages added to systemd service PATH. When non-empty and createUser is enabled, these explicit packages are also added to users.users.<user>.packages so NixOS login shells retain them (for createUser = false, add tools to the operator-managed user's packages directly).";
+      description = "Extra packages added to the systemd service PATH only. On NixOS, login shells (such as Codex native exec_command) reset PATH via /etc/set-environment and drop systemd servicePath entries; add tools that login shells also need to users.users.<user>.packages.";
     };
 
     restart = mkOption {
@@ -180,12 +180,6 @@ in
       home = cfg.stateDir;
       createHome = true;
       shell = pkgs.bashInteractive;
-      # NixOS /etc/set-environment resets PATH in login shells (such as Codex
-      # native exec_command), dropping systemd servicePath unless explicit
-      # servicePath packages are also in /etc/profiles/per-user/<user>/bin.
-      # Omit the definition when servicePath is empty so existing mkDefault
-      # profile packages are preserved, and keep implicit legacy QMD unit-only.
-      packages = lib.mkIf (cfg.servicePath != [ ]) cfg.servicePath;
     };
 
     systemd.tmpfiles.rules = [

@@ -1219,6 +1219,30 @@ remains separate from backend support.
 
 **Optional bundled plugins** add their own packages when enabled: discrawl, wacrawl, peekaboo, poltergeist, sag, imsg.
 
+### NixOS gateway `servicePath` and login shells
+
+In the NixOS module (`services.openclaw-gateway`), `servicePath` adds packages only to `systemd.services.<unitName>.path`. Non-login subprocesses spawned by the gateway inherit that `PATH`, and the gateway user's account profile stays operator-managed.
+
+On NixOS, any login shell sources `/etc/profile` -> `/etc/set-environment`, which resets `PATH` to the user and system profiles (`/etc/profiles/per-user/$USER/bin`, `/run/current-system/sw/bin`, etc.) and drops systemd unit `PATH` entries. When a child process runs a login shell (for example, Codex's native `exec_command`, where `allow_login_shell` defaults to `true`), tools configured only in `servicePath` are not found.
+
+Add tools that login shells also need to `users.users.<user>.packages` (works whether `createUser` is `true` or `false`):
+
+```nix
+{ pkgs, ... }:
+let
+  gatewayTools = [ pkgs.gh ];
+in
+{
+  services.openclaw-gateway = {
+    enable = true;
+    servicePath = gatewayTools;
+  };
+
+  # Make the same tools available in NixOS login shells for the gateway user.
+  users.users.openclaw.packages = gatewayTools;
+}
+```
+
 ---
 
 ## Philosophy

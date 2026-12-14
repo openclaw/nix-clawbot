@@ -62,7 +62,6 @@ let
       qmd.nixosQmdExplicitCheck
       qmd.nixosEnvironmentCheck
       qmd.nixosExecDelegationCheck
-      qmd.nixosServicePathUserPackagesCheck
     ]
     ++ lib.optionals includeSourceOverrideChecks [
       source.sourceOverrideCheck

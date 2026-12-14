@@ -79,11 +79,8 @@ let
     if supportsQmdBackend then lib.filter packageHasQmd qmdMemoryEval.config.home.packages else [ ];
   qmdMemoryPackage = if qmdMemoryPackages == [ ] then null else builtins.head qmdMemoryPackages;
 
-  nixosQmdEvalWith =
-    {
-      gatewayConfig,
-      extraModules ? [ ],
-    }:
+  nixosQmdEval =
+    gatewayConfig:
     lib.evalModules {
       modules = [
         {
@@ -92,20 +89,8 @@ let
               type = lib.types.listOf lib.types.attrs;
               default = [ ];
             };
-            users.groups = lib.mkOption {
-              type = lib.types.attrsOf lib.types.anything;
-              default = { };
-            };
-            users.users = lib.mkOption {
-              type = lib.types.attrsOf (
-                lib.types.submodule {
-                  freeformType = lib.types.attrsOf lib.types.anything;
-                  options.packages = lib.mkOption {
-                    type = lib.types.listOf lib.types.package;
-                    default = [ ];
-                  };
-                }
-              );
+            users = lib.mkOption {
+              type = lib.types.attrs;
               default = { };
             };
             systemd = lib.mkOption {
@@ -127,11 +112,9 @@ let
           }
           // gatewayConfig;
         }
-      ]
-      ++ extraModules;
+      ];
       specialArgs = { inherit pkgs; };
     };
-  nixosQmdEval = gatewayConfig: nixosQmdEvalWith { inherit gatewayConfig; };
   nixosQmdChecks = map (
     config:
     let
@@ -203,38 +186,6 @@ let
     else
       "ok";
 
-  nixosServicePathUserPackagesEval = nixosQmdEval {
-    createUser = true;
-    servicePath = [ pkgs.jq ];
-  };
-  nixosServicePathDefaultPreservedEval = nixosQmdEvalWith {
-    gatewayConfig = {
-      createUser = true;
-    };
-    extraModules = [
-      { users.users.openclaw.packages = lib.mkDefault [ pkgs.jq ]; }
-    ];
-  };
-  nixosImplicitQmdUserPackagesEval = nixosQmdEval {
-    createUser = true;
-    config.memory.backend = "qmd";
-  };
-  nixosServicePathUserPackagesCheck =
-    if !(lib.elem pkgs.jq nixosServicePathUserPackagesEval.config.users.users.openclaw.packages) then
-      throw "NixOS gateway must expose explicit servicePath packages in users.users.<user>.packages when createUser is enabled."
-    else if
-      !(lib.elem pkgs.jq nixosServicePathDefaultPreservedEval.config.users.users.openclaw.packages)
-    then
-      throw "NixOS gateway must preserve existing mkDefault users.users.<user>.packages when servicePath is empty."
-    else if
-      lib.elem openclawLib.qmdPackage nixosImplicitQmdUserPackagesEval.config.users.users.openclaw.packages
-    then
-      throw "NixOS gateway must keep implicit legacy QMD on the systemd unit PATH instead of users.users.<user>.packages."
-    else if (nixosQmdExplicitEval.config.users.users or { }) ? openclaw then
-      throw "NixOS gateway must not declare users.users.<user> when createUser is false."
-    else
-      "ok";
-
 in
 {
   inherit
@@ -246,6 +197,5 @@ in
     nixosQmdExplicitCheck
     nixosEnvironmentCheck
     nixosExecDelegationCheck
-    nixosServicePathUserPackagesCheck
     ;
 }
