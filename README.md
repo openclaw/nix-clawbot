@@ -1221,11 +1221,11 @@ remains separate from backend support.
 
 ### NixOS gateway `servicePath` and login shells
 
-In the NixOS module (`services.openclaw-gateway`), `servicePath` adds packages only to `systemd.services.<unitName>.path`. Non-login subprocesses spawned by the gateway inherit that `PATH`, and the gateway user's account profile stays operator-managed.
+In the NixOS module (`services.openclaw-gateway`), `servicePath` adds packages only to `systemd.services.<unitName>.path`. Non-interactive commands spawned by the gateway retain that `PATH` when they do not initialize the NixOS shell environment, and the gateway user's account profile stays operator-managed.
 
-On NixOS, any login shell sources `/etc/profile` -> `/etc/set-environment`, which resets `PATH` to the user and system profiles (`/etc/profiles/per-user/$USER/bin`, `/run/current-system/sw/bin`, etc.) and drops systemd unit `PATH` entries. When a child process runs a login shell (for example, Codex's native `exec_command`, where `allow_login_shell` defaults to `true`), tools configured only in `servicePath` are not found.
+On NixOS, a shell that initializes `/etc/profile` -> `/etc/set-environment` with `__NIXOS_SET_ENVIRONMENT_DONE` unset (such as a Bash login shell, or an interactive Bash shell sourcing `/etc/profile` via `/etc/bashrc`) rebuilds `PATH` from the user and system profiles (`/etc/profiles/per-user/$USER/bin`, `/run/current-system/sw/bin`, etc.) and drops systemd unit `PATH` entries. When a child process starts such a shell (for example, Codex's native `exec_command`, where `allow_login_shell` defaults to `true`), tools configured only in `servicePath` are not found.
 
-Add tools that login shells also need to `users.users.<user>.packages` (works whether `createUser` is `true` or `false`):
+Add tools that those shells also need to `users.users.<user>.packages` (works whether `createUser` is `true` or `false`):
 
 ```nix
 { pkgs, ... }:
