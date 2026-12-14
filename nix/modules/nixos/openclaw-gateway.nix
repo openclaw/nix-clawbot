@@ -37,8 +37,6 @@ let
     else
       "${cfg.package}/bin/openclaw gateway --port ${toString cfg.port}";
 
-  extraServicePath = lib.optional (qmdEnabled && qmdPackage != null) qmdPackage ++ cfg.servicePath;
-
 in
 {
   options.services.openclaw-gateway = with lib; {
@@ -143,7 +141,7 @@ in
     servicePath = mkOption {
       type = types.listOf types.package;
       default = [ ];
-      description = "Extra packages added to systemd service PATH (and to users.users.<user>.packages when createUser is enabled, so login shells keep them on NixOS).";
+      description = "Extra packages added to systemd service PATH. When non-empty and createUser is enabled, these explicit packages are also added to users.users.<user>.packages so NixOS login shells retain them (for createUser = false, add tools to the operator-managed user's packages directly).";
     };
 
     restart = mkOption {
@@ -183,9 +181,11 @@ in
       createHome = true;
       shell = pkgs.bashInteractive;
       # NixOS /etc/set-environment resets PATH in login shells (such as Codex
-      # native exec_command), dropping systemd servicePath unless the packages
-      # are also in /etc/profiles/per-user/<user>/bin.
-      packages = extraServicePath;
+      # native exec_command), dropping systemd servicePath unless explicit
+      # servicePath packages are also in /etc/profiles/per-user/<user>/bin.
+      # Omit the definition when servicePath is empty so existing mkDefault
+      # profile packages are preserved, and keep implicit legacy QMD unit-only.
+      packages = lib.mkIf (cfg.servicePath != [ ]) cfg.servicePath;
     };
 
     systemd.tmpfiles.rules = [
@@ -234,7 +234,8 @@ in
         pkgs.bash
         pkgs.coreutils
       ]
-      ++ extraServicePath;
+      ++ lib.optional (qmdEnabled && qmdPackage != null) qmdPackage
+      ++ cfg.servicePath;
     };
   };
 }
