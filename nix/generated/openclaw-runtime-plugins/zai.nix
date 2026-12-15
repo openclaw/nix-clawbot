@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/zai-provider";
-  version = "2026.12.9";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/zai-provider/-/zai-provider-2026.12.9.tgz";
-  npmIntegrity = "sha512-+eYuawE5UISNnULAOwF4zcpr696JVZcJR/Kp97X+OZJYBCXBHg1vyBg2bxCHt64NMyOGomg84QaezN0YFU8wsA==";
-  npmShasum = "05e6b2e8a8e4b913b5ce722cf0a2dee5165a18eb";
-  nixHash = "sha256-r92Os3arKFeXidKDy3VL1N2SFY1TgjRPb7+Evq2uzlo=";
+  version = "2026.12.12";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/zai-provider/-/zai-provider-2026.12.12.tgz";
+  npmIntegrity = "sha512-/17c9bUw1kyQLb5crsnaVO2PPBhswWYbiNiNDbrqAc9Ae1AZbYJNNK2gy+t2jEnCae7lZTD9MaH65SNqvQgTuQ==";
+  npmShasum = "d42946f2ffc7faa78f69ec7ed98fcf892637b36e";
+  nixHash = "sha256-qltkQ1tdI3fc0xxtl0+ThPsIcx5MFAPoeZMIRC2CW9s=";
   dependencyMode = "none";
   manifestId = "zai";
-  openclawCompat = ">=2026.12.9";
-  peerOpenClaw = ">=2026.12.9";
+  openclawCompat = ">=2026.12.12";
+  peerOpenClaw = ">=2026.12.12";
   runtimeExtensions = [
     "./dist/index.js"
   ];

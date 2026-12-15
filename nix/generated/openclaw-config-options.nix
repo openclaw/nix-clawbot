@@ -1,4 +1,4 @@
-# Generated from upstream OpenClaw schema at rev 1ffc7c24dd1d7def70742d88cb6137c91f8f2d39. DO NOT EDIT.
+# Generated from upstream OpenClaw schema at rev 7ee53dbe2ecd10dd503a769da5d1395b4fa25e36. DO NOT EDIT.
 # Generator: nix/scripts/generate-config-options.ts
 { lib }:
 let
@@ -156,6 +156,10 @@ in
         default = null;
       };
       bootstrapTotalMaxChars = lib.mkOption {
+        type = t.nullOr (t.int);
+        default = null;
+      };
+      cliLiveSessionMinFreeMiB = lib.mkOption {
         type = t.nullOr (t.int);
         default = null;
       };
@@ -594,6 +598,10 @@ in
         }; });
           default = null;
         };
+        dangerous_network_mode = lib.mkOption {
+          type = t.nullOr (t.bool);
+          default = null;
+        };
         docker = lib.mkOption {
           type = t.nullOr (t.submodule { options = {
           apparmorProfile = lib.mkOption {
@@ -949,7 +957,7 @@ in
         default = null;
       };
       thinkingDefault = lib.mkOption {
-        type = t.nullOr (t.enum [ "off" "minimal" "low" "medium" "high" "xhigh" "adaptive" "max" "ultra" ]);
+        type = t.nullOr (t.enum [ "off" "minimal" "low" "medium" "high" "xhigh" "adaptive" "max" "ultra" "persistent" ]);
         default = null;
       };
       timeoutSeconds = lib.mkOption {
@@ -1522,6 +1530,10 @@ in
         }; });
           default = null;
         };
+        dangerous_network_mode = lib.mkOption {
+          type = t.nullOr (t.bool);
+          default = null;
+        };
         docker = lib.mkOption {
           type = t.nullOr (t.submodule { options = {
           apparmorProfile = lib.mkOption {
@@ -1803,7 +1815,7 @@ in
         default = null;
       };
       thinkingDefault = lib.mkOption {
-        type = t.nullOr (t.enum [ "off" "minimal" "low" "medium" "high" "xhigh" "adaptive" "max" "ultra" ]);
+        type = t.nullOr (t.enum [ "off" "minimal" "low" "medium" "high" "xhigh" "adaptive" "max" "ultra" "persistent" ]);
         default = null;
       };
       toolProgressDetail = lib.mkOption {
@@ -4157,6 +4169,10 @@ in
       };
       relayUrl = lib.mkOption {
         type = t.nullOr (t.str);
+        default = null;
+      };
+      relayUrls = lib.mkOption {
+        type = t.nullOr (t.listOf (t.str));
         default = null;
       };
     }; });
@@ -7289,7 +7305,7 @@ in
       default = null;
     };
     consultThinkingLevel = lib.mkOption {
-      type = t.nullOr (t.enum [ "off" "minimal" "low" "medium" "high" "xhigh" "adaptive" "max" "ultra" ]);
+      type = t.nullOr (t.enum [ "off" "minimal" "low" "medium" "high" "xhigh" "adaptive" "max" "ultra" "persistent" ]);
       default = null;
     };
     interruptOnSpeech = lib.mkOption {
