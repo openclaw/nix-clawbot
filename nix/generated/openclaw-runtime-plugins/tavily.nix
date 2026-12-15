@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/tavily-plugin";
-  version = "2026.12.9";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/tavily-plugin/-/tavily-plugin-2026.12.9.tgz";
-  npmIntegrity = "sha512-HKc97fuA5KNCVyq/zny4QUjhKbM1tliisXinpSqVF4xrT2Q0QgaTF20gOPth62kDvvbc+9qKqwZCyvYdzUKV4w==";
-  npmShasum = "623a20b867f8533f0f8fadeee4b9f5039337901e";
-  nixHash = "sha256-3cruaASOA0Lu+hfpOUisRKtY/YSIIXOKv2EPggrql30=";
+  version = "2026.12.12";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/tavily-plugin/-/tavily-plugin-2026.12.12.tgz";
+  npmIntegrity = "sha512-18AoIVqLQXhlewo0Yk6uJ3qHu6kVbsDNnZXgXHwwE3wCzQ6UPzjF2lus6J2jSX6BUCe51nOX/XhJiTjBzhzO1A==";
+  npmShasum = "2ab6eba701e374609693124d77fee2baeedcce55";
+  nixHash = "sha256-Eygw7J7DRZymN2li+PTBhTvXgwGpjrPtieWAqlEvEBU=";
   dependencyMode = "bundled";
   manifestId = "tavily";
-  openclawCompat = ">=2026.12.9";
-  peerOpenClaw = ">=2026.12.9";
+  openclawCompat = ">=2026.12.12";
+  peerOpenClaw = ">=2026.12.12";
   runtimeExtensions = [
     "./dist/index.js"
   ];
