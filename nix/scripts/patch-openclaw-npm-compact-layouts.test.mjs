@@ -60,7 +60,7 @@ for (const [version, fixture] of Object.entries(fixtures)) {
 }
 
 test("compact layouts reject mixed release targets and ambiguous ownership", () => {
-  for (const [oldVersion, currentVersion] of [["2026.12.2", "2026.12.3"], ["2026.12.3", "2026.12.6"], ["2026.12.6", "2026.12.8"], ["2026.12.8", "2026.12.9"], ["2026.12.9", "2026.12.11"]]) {
+  for (const [oldVersion, currentVersion] of [["2026.12.2", "2026.12.3"], ["2026.12.3", "2026.12.6"], ["2026.12.6", "2026.12.8"], ["2026.12.8", "2026.12.9"], ["2026.12.9", "2026.12.11"], ["2026.12.11", "2026.12.12"]]) {
     const old = compactLayouts[oldVersion];
     const current = compactLayouts[currentVersion];
     for (const key of ["ownership", "install", "oauth", "reload"]) {

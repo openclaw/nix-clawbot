@@ -2,7 +2,7 @@
 
 These are unmodified UTF-8 chunks from the public npm tarballs
 `https://registry.npmjs.org/openclaw/-/openclaw-<version>.tgz` (`package/dist/`)
-for 2026.12.2, 2026.12.3, 2026.12.6, 2026.12.8, 2026.12.9 and 2026.12.11. `shared.json` contains the policy, paths,
+for 2026.12.2, 2026.12.3, 2026.12.6, 2026.12.8, 2026.12.9, 2026.12.11 and 2026.12.12. `shared.json` contains the policy, paths,
 cache, Control UI asset, and Git installer chunks shared by 2026.12.2 and
 2026.12.3; 2026.12.6 and 2026.12.8 reuse only its paths and Git installer chunks. Each version
 file contains its remaining audited chunks. Full sources exercise the production
@@ -51,3 +51,7 @@ five audited chunks are byte-identical to 2026.12.9. The Control UI reload
 facade is not the implementation; the audited owner imports the plugin asset
 reader. The existing ownership, candidate-loop, and issuer transforms apply
 without changes.
+
+In 2026.12.12 the paths, plugin Control UI reader, and Git installer chunks
+remain byte-identical to 2026.12.11. The other eight audited fingerprints are
+new. The existing patch sites and issuer checks still apply unchanged.
