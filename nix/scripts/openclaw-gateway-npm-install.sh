@@ -13,10 +13,6 @@ if [ -z "${NODE_BIN:-}" ] || [ ! -x "$NODE_BIN" ]; then
   echo "NODE_BIN is not set or missing" >&2
   exit 1
 fi
-if [ -z "${OPENCLAW_PATCH_NPM_DIST_SCRIPT:-}" ] || [ ! -f "$OPENCLAW_PATCH_NPM_DIST_SCRIPT" ]; then
-  echo "OPENCLAW_PATCH_NPM_DIST_SCRIPT is not set or missing" >&2
-  exit 1
-fi
 if [ -z "${OPENCLAW_ALIGN_PACKAGE_MANIFEST_SCRIPT:-}" ] || [ ! -f "$OPENCLAW_ALIGN_PACKAGE_MANIFEST_SCRIPT" ]; then
   echo "OPENCLAW_ALIGN_PACKAGE_MANIFEST_SCRIPT is not set or missing" >&2
   exit 1
@@ -64,8 +60,9 @@ for mcp_cli in "$modules_root/chrome-devtools-mcp/build/src/bin/chrome-devtools-
     rm -f "$mcp_tmp"
   fi
 done
-log_step "patch npm dist"
-OPENCLAW_PACKAGE_ROOT="$root" "$NODE_BIN" "$OPENCLAW_PATCH_NPM_DIST_SCRIPT"
+
+log_step "bind Git blame deadline tools"
+"$NODE_BIN" "$OPENCLAW_PATCH_GIT_SCRIPT" "$root/dist" "$OPENCLAW_COREUTILS_BIN"
 
 check_no_broken_symlinks() {
   check_root="$1"

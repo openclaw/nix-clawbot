@@ -31,6 +31,7 @@ for (const layout of ["hoisted", "nested"]) {
 for (const layout of ["mixed", "nested", "hoisted"]) {
   test(`${layout}: output retains ESM and CJS dependency versions after build removal`, (t) => {
     const f = fixture(t, layout);
+    const upstream = fs.readFileSync(path.join(f.packageRoot, "dist/index.js"));
     install(f);
     t.diagnostic("installer exit=0; build input removed; fresh output-only execution");
     const result = f.run(process.execPath, [path.join(f.root, "dist/index.js")]);
@@ -51,7 +52,7 @@ for (const layout of ["mixed", "nested", "hoisted"]) {
       assert.ok(file.startsWith(`${f.out}/lib/node_modules/`), file);
     assert.equal(fs.readlinkSync(f.root), "node_modules/openclaw");
     assert.equal(fs.realpathSync(f.root), path.join(f.out, "lib/node_modules/openclaw"));
-    assert.equal(fs.readFileSync(path.join(f.root, "patch-seen"), "utf8"), "patched");
+    assert.deepEqual(fs.readFileSync(path.join(f.root, "dist/index.js")), upstream);
     assert.equal(fs.readFileSync(path.join(f.out, "lib/node_modules/.fixture-marker"), "utf8"), "retained");
     assert.equal(fs.statSync(path.join(f.out, "lib/node_modules/.bin/marker")).mode & 0o777, 0o755);
     assert.equal(fs.existsSync(path.join(f.out, "lib/node_modules/omitted-platform-addon")), false);

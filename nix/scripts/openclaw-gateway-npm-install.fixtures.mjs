@@ -109,15 +109,6 @@ export { loadBundledPluginPublicArtifactModuleSync };
   fs.mkdirSync(path.join(modules, ".bin"));
   fs.symlinkSync(path.relative(path.join(modules, ".bin"), bin), path.join(modules, ".bin/marker"));
   const setup = put(temp, "setup.sh", 'makeWrapper() { printf "%s\\n" "$@" > "$out/wrapper-args"; }\n');
-  const patcher = put(
-    temp,
-    "patch.mjs",
-    `
-import fs from "node:fs";
-import path from "node:path";
-fs.writeFileSync(path.join(process.env.OPENCLAW_PACKAGE_ROOT, "patch-seen"), "patched");
-`,
-  );
   const env = {
     PATH: `${path.dirname(process.execPath)}:${process.env.PATH ?? ""}`,
     HOME: home,
@@ -151,9 +142,10 @@ fs.writeFileSync(path.join(process.env.OPENCLAW_PACKAGE_ROOT, "patch-seen"), "pa
           out,
           NODE_BIN: process.execPath,
           STDENV_SETUP: setup,
+          OPENCLAW_COREUTILS_BIN: temp,
+          OPENCLAW_PATCH_GIT_SCRIPT: put(temp, "patch-git.mjs", ""),
           OPENCLAW_NPM_PACKAGE_ROOT: "node_modules/openclaw",
           OPENCLAW_RUNTIME_LAYOUT_SH: path.join(import.meta.dirname, "openclaw-stage-runtime.sh"),
-          OPENCLAW_PATCH_NPM_DIST_SCRIPT: patcher,
           OPENCLAW_ALIGN_PACKAGE_MANIFEST_SCRIPT: path.join(import.meta.dirname, "align-openclaw-package-manifest.mjs"),
           OPENCLAW_BUNDLED_ACPX: acpx,
         },

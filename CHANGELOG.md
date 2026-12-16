@@ -6,6 +6,7 @@ Older repository history is available in git.
 
 ## Unreleased
 
+- 2026-12-16: Replace release-specific bundle fingerprints with upstream Nix support in OpenClaw 2026.12.13. Only the Git blame deadline still needs a runtime patch. Source overrides must also provide upstream Nix plugin ownership and Control UI hardlink support.
 - Add `gawk` to the NixOS gateway service's PATH. OpenClaw's worktree pack consolidation and Git shim scripts call `awk`, so pack maintenance failed with exit 127 and stayed suspended.
 - Stop setting `CLAWDBOT_CONFIG_PATH` and `CLAWDBOT_STATE_DIR` on the NixOS gateway service. OpenClaw only reads `OPENCLAW_*` names, so the old names did nothing except trigger the `OPENCLAW_LEGACY_ENV_VARS` warning at startup. Thanks @angristan (#215).
 - Delegate the NixOS and Home Manager gateway cgroups so OpenClaw can isolate agent exec commands on systemd 254 and newer. Thanks @angristan (#197, #207).

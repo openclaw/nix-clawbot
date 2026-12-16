@@ -1008,6 +1008,8 @@ Plugins are keyed by their declared `name`. If two plugins declare the same name
 
 ## Packaging & Updates
 
+The stable Gateway uses upstream Nix support. Only the Git wrapper needs a runtime patch, to find the deadline tools for partial-clone blame on the host.
+
 ### MCP OAuth credentials after upgrading
 
 The stable npm gateway packages the patched MCP client selected by its upstream release (MCP SDK 1.32.2 on the current pin), including the fix for
