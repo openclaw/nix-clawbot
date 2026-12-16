@@ -22,10 +22,13 @@ async function fixture(t, jobs = 4) {
     createInterface({ input: socket }).once("line", (line) => {
       const message = JSON.parse(line);
       if (message.probe) {
-        probes.push(message);
-        probeReady(message.probe);
+        // Cancellation must not race the probe reading its readiness reply.
+        socket.once("end", () => {
+          probes.push(message);
+          probeReady(message.probe);
+          failures.splice(0).forEach(peer => peer.end("ready\n"));
+        });
         socket.end("ready\n");
-        failures.splice(0).forEach(peer => peer.end("ready\n"));
       } else if (message.fail) {
         if (probes.length) socket.end("ready\n");
         else failures.push(socket);
@@ -70,8 +73,9 @@ if (rows.includes("block") || rows.includes("orphan")) {
   run(process.execPath, ["-e", \`
     const socket = require("node:net").createConnection(Number(process.argv[1]), "127.0.0.1");
     socket.on("connect", () => socket.write(JSON.stringify({ probe: process.pid, group: process.ppid }) + "\\\\n"));
-    socket.once("data", () => {
-      socket.destroy();
+    socket.resume();
+    socket.once("end", () => {
+      socket.end();
       if (process.argv[2] === "orphan") process.kill(process.ppid, "SIGKILL");
       setInterval(() => {}, 1000);
     });
