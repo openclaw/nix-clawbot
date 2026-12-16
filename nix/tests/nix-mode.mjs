@@ -28,10 +28,19 @@ try {
   const shim = path.join(bin, "git");
   assert.equal(execFileSync(shim, ["--version"], { env: { PATH: tmp }, encoding: "utf8" }), run("--version"));
 
-  // The container copies line three onward; only the host header may use store tools.
+  // The Nix sandbox has no /usr/bin. Use the build tools as the container's
+  // default search path for command -p, without changing either generated script.
+  const tools = path.join(tmp, "tools");
+  fs.mkdirSync(tools);
+  fs.symlinkSync(git, path.join(tools, "git"));
+  const bashEnv = path.join(tmp, "container-env");
+  fs.writeFileSync(bashEnv, 'command() { if [[ $1 == -p ]]; then shift; fi; builtin command "$@"; }\n');
+  const env = { ...process.env, PATH: tools + ":" + process.env.PATH, BASH_ENV: bashEnv };
   const container = await entry("buildAgentGitShimInstallCommand");
-  assert.match(container("/tmp/bin", shim), /command -p tail -n \+3 /);
-  assert.doesNotMatch(fs.readFileSync(shim, "utf8").split("\n").slice(2).join("\n"), /\/nix\/store\//);
+  const containerBin = path.join(tmp, "container");
+  execFileSync("bash", ["-c", container(containerBin, shim)], { env });
+  const copied = path.join(containerBin, "git");
+  assert.doesNotMatch(fs.readFileSync(copied, "utf8"), /\/nix\/store\//);
 
   const repo = path.join(tmp, "repo");
   const work = path.join(tmp, "work");
@@ -42,12 +51,16 @@ try {
   run("-C", repo, "worktree", "add", "--quiet", "--detach", work);
   run("-C", repo, "config", "remote.origin.partialclonefilter", "blob:none");
   const args = ["-C", work, "blame", "--", "sample"];
-  const result = spawnSync("/bin/sh", ["-x", shim, ...args], { encoding: "utf8" });
-  assert.equal(result.status, 0, result.stderr);
-  assert.equal(result.stdout, run(...args));
-  // Local blobs can mask a failed deadline calculation.
-  assert.match(result.stderr, /\/bin\/timeout -k 1 [1-5] /);
-
+  const expected = run(...args);
+  function checkBlame(shell, wrapper, env) {
+    const result = spawnSync(shell, ["-x", wrapper, ...args], { encoding: "utf8", env });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, expected);
+    // Local blobs can mask a failed lookup. Match execution, not "set -- ...".
+    assert.match(result.stderr, /^\++ (?:\w+=\S* )*\/\S+\/timeout -k 1 [1-5] \S+\/git /m);
+  }
+  checkBlame("/bin/sh", shim);
+  checkBlame("bash", copied, env);
 
   const resolve = await entry("resolveConfiguredPluginInstallContext");
   const records = { example: { source: "npm", spec: "example", installPath: path.join(tmp, "missing") } };
