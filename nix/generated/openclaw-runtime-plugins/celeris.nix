@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.11.2";
   expectedIntegrity = "";
   packageName = "@openclaw/celeris";
-  version = "2026.12.12";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/celeris/-/celeris-2026.12.12.tgz";
-  npmIntegrity = "sha512-EMmRBxn9lyhfM/Z6KLCPfsePQjoAj3uKqBLZq3m5lkrWI+4MDl06gGRpzWCFXHzWSAwH2O56KTLM1hMhnF3yBA==";
-  npmShasum = "48210fee7549e2edd61df7376380288ea992fab1";
-  nixHash = "sha256-ECqkiWK7EZ4poLNzbkiu9nS1ci6XODR9eHqTCBS+sg4=";
+  version = "2026.12.13";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/celeris/-/celeris-2026.12.13.tgz";
+  npmIntegrity = "sha512-T8g7oAW7B9E7Isl5IV9M3UcOnCOtn3mPYSD/EGZ4HlM42fi8gm8Ag3wg2gCJgVm10ajFlCoxMroDO2ruP5UcuQ==";
+  npmShasum = "9954b82d8ada415eaeb22c66d40bafe7bd60e268";
+  nixHash = "sha256-3g0dttDyLj++T0WMzA52JX+bu4hiz4vRjvBI+06dlxU=";
   dependencyMode = "none";
   manifestId = "celeris";
-  openclawCompat = ">=2026.12.12";
-  peerOpenClaw = ">=2026.12.12";
+  openclawCompat = ">=2026.12.13";
+  peerOpenClaw = ">=2026.12.13";
   runtimeExtensions = [
     "./dist/index.js"
   ];
