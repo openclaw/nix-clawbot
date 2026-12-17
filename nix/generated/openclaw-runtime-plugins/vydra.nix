@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.7.2";
   expectedIntegrity = "";
   packageName = "@openclaw/vydra-provider";
-  version = "2026.12.12";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/vydra-provider/-/vydra-provider-2026.12.12.tgz";
-  npmIntegrity = "sha512-P0mLDOR7tOKXIYr+28aVAg/HjIZdUKu3wD0oG9zqJd3VtelKGHvquwomJpT448pr18H+sqPSdLKK/9FmokTtKw==";
-  npmShasum = "257f66982151d416f081776b1fe575547813d8be";
-  nixHash = "sha256-ZolsuU7khbQotpPNnid/pQ04kQjgPxnDHkNwYppLVFo=";
+  version = "2026.12.13";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/vydra-provider/-/vydra-provider-2026.12.13.tgz";
+  npmIntegrity = "sha512-Q7FX4NE59c3oX8GF/izwF+j9ah8At4EMLJzyVJ+gz/igEiJ/GXwyE3/q5CwMyteBbQSFShkOAuSwQaZuP6vrtQ==";
+  npmShasum = "79b2f7ba04430be7f6ce6306b54c5c09061084e2";
+  nixHash = "sha256-T41f3guczhSANTG4IzXJW84cEY20Xai7plY0uAK6iy0=";
   dependencyMode = "none";
   manifestId = "vydra";
-  openclawCompat = ">=2026.12.12";
-  peerOpenClaw = ">=2026.12.12";
+  openclawCompat = ">=2026.12.13";
+  peerOpenClaw = ">=2026.12.13";
   runtimeExtensions = [
     "./dist/index.js"
   ];
