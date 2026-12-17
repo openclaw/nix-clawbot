@@ -70,8 +70,12 @@ const sources = modules.filter((source) => source.includes("function createMcpOA
 assert.equal(sources.length, 1, "expected one installed MCP OAuth provider");
 const body = functionDeclaration(sources[0], "createMcpOAuthClientProvider");
 assert.ok(body, "unsupported installed MCP OAuth provider");
+const issuers = modules.filter((source) => source.includes("function hasMcpOAuthIssuer("));
+assert.equal(issuers.length, 1, "expected one installed MCP OAuth issuer helper");
+const issuerCheck = functionDeclaration(issuers[0], "hasMcpOAuthIssuer");
 let store = {};
 const context = vm.createContext({
+  mcpOAuthAuthorizationRequiredError: () => new Error("requires OAuth authorization"),
   bindMcpOAuthLeaseAssertion: () => undefined,
   normalizeOptionalString: (value) => value,
   readMcpOAuthStore: () => store,
@@ -85,14 +89,14 @@ const context = vm.createContext({
 });
 if (sources[0].includes("function canReuseStoredTokens(")) vm.runInContext(functionDeclaration(sources[0], "canReuseStoredTokens"), context);
 if (sources[0].includes("function hasRegisteredOAuthRedirect(")) vm.runInContext(functionDeclaration(sources[0], "hasRegisteredOAuthRedirect"), context);
-const issuerHelpers = modules.filter((source) => source.includes("function hasMcpOAuthIssuer("));
-if (body.includes("hasMcpOAuthIssuer(")) {
-  assert.equal(issuerHelpers.length, 1);
-  vm.runInContext(functionDeclaration(issuerHelpers[0], "hasMcpOAuthIssuer"), context);
-  context.mcpOAuthAuthorizationRequiredError = () => new Error("requires OAuth authorization");
+vm.runInContext(issuerCheck, context);
+for (const helper of ["usableUntil", "isStoredMcpOAuthAccessTokenUsable", "projectMcpOAuthCredentialsStatus"]) {
+  vm.runInContext(functionDeclaration(issuers[0], helper), context);
 }
 vm.runInContext(body, context);
-const provider = await context.createMcpOAuthClientProvider({ storeContext: { admission: {} }, identity: { storeKey: "test" }, lease: { assertOwned: async () => {} } });
+const params = { identity: { storeKey: "test" }, storeContext: {}, lease: { assertOwned: async () => {} } };
+const provider = await context.createMcpOAuthClientProvider(params);
+const login = await context.createMcpOAuthClientProvider({ ...params, allowAuthorizationRedirect: true });
 for (const issuer of [undefined, null, "", 123, realIssuer]) {
   store = {
     clientInformation: { client_id: "test", client_secret: "synthetic-secret", issuer },
@@ -100,8 +104,9 @@ for (const issuer of [undefined, null, "", 123, realIssuer]) {
     discoveryState: { authorizationServerUrl: realIssuer },
     tokensAuthorizationServerUrl: realIssuer,
   };
-  if (context.hasMcpOAuthIssuer && issuer !== realIssuer) await assert.rejects(provider.clientInformation(), /requires OAuth/);
-  else assert.equal(Boolean(await provider.clientInformation()), issuer === realIssuer, "unbound client must require login");
+  if (issuer === realIssuer) assert.equal((await provider.clientInformation()).issuer, realIssuer);
+  else await assert.rejects(provider.clientInformation(), /requires OAuth authorization/);
+  assert.equal(Boolean(await login.clientInformation()), issuer === realIssuer, "unbound client must require login");
   assert.equal(Boolean(await provider.tokens()), issuer === realIssuer, "unbound tokens must require login");
 }
 await provider.saveClientInformation({ client_id: "test", issuer: realIssuer });
@@ -126,7 +131,7 @@ if (sources[0].includes("readMcpOAuthStoreReadOnly(")) {
     readMcpOAuthStore: async () => store,
     withMcpOAuthLease: async (_key, run) => run({ assertOwned: async () => {} }, { admission: {} }),
   });
-  if (context.hasMcpOAuthIssuer) resolverContext.hasMcpOAuthIssuer = context.hasMcpOAuthIssuer;
+  vm.runInContext(issuerCheck, resolverContext);
   if (helpers[0].includes("function usableUntil(")) vm.runInContext(functionDeclaration(helpers[0], "usableUntil"), resolverContext);
   vm.runInContext(functionDeclaration(helpers[0], "isStoredMcpOAuthAccessTokenUsable"), resolverContext);
   vm.runInContext(extract("resolveMcpOAuthAccessToken"), resolverContext);
@@ -136,7 +141,7 @@ if (sources[0].includes("readMcpOAuthStoreReadOnly(")) {
       const result = resolverContext.resolveMcpOAuthAccessToken({
         identity: { storeKey: "test", serverName: "synthetic" }, authorizationChallenge,
       });
-      const message = `MCP OAuth issuer patch: ${authorizationChallenge ? "leased" : "read-only"} access must reject unbound credentials`;
+      const message = `MCP OAuth issuer binding: ${authorizationChallenge ? "leased" : "read-only"} access must reject unbound credentials`;
       if (issuer === realIssuer) assert.equal(await result, "test", message);
       else await assert.rejects(result, /requires OAuth authorization/, message);
     }

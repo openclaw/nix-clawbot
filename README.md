@@ -1002,11 +1002,15 @@ programs.openclaw = {
 };
 ```
 
+If you set `gatewayPath`, use an OpenClaw checkout with native support for Nix store plugin ownership and hardlinked Control UI assets (included in 2026.12.13). Older checkouts may reject store plugins or their assets. Omit `gatewayPath` to use the packaged Gateway.
+
 ### Plugin collisions
 
 Plugins are keyed by their declared `name`. If two plugins declare the same name, the **last entry wins** (use this to override a prod plugin with a local dev one).
 
 ## Packaging & Updates
+
+The stable Gateway uses upstream Nix support. Only the Git wrapper needs a runtime patch, to find the deadline tools for partial-clone blame on the host.
 
 ### MCP OAuth credentials after upgrading
 

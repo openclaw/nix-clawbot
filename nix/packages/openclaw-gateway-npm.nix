@@ -5,7 +5,6 @@
   nodejs_24,
   makeWrapper,
   coreutils,
-  gnused,
   sourceInfo,
   bundledAcpx,
 }:
@@ -47,16 +46,15 @@ buildNpmPackage {
   nativeBuildInputs = [ makeWrapper ];
 
   env = {
-    NODE_BIN = "${nodejs_24}/bin/node";
     OPENCLAW_COREUTILS_BIN = "${coreutils}/bin";
-    OPENCLAW_GNUSED_BIN = "${gnused}/bin";
+    OPENCLAW_PATCH_GIT_SCRIPT = "${../scripts/patch-openclaw-agent-git.mjs}";
+    NODE_BIN = "${nodejs_24}/bin/node";
     # stdenv unpacks the directory source under its hash-stripped store name;
     # postUnpack runs in the build root before stdenv enters it.
     OPENCLAW_NPM_WRAPPER_DIR = baseNameOf wrapperSrc;
     OPENCLAW_RUNTIME_LAYOUT_SH = "${../scripts/openclaw-stage-runtime.sh}";
     OPENCLAW_BUNDLED_ACPX = "${bundledAcpx}";
     OPENCLAW_NPM_PACKAGE_ROOT = "node_modules/openclaw";
-    OPENCLAW_PATCH_NPM_DIST_SCRIPT = "${../scripts}/patch-openclaw-npm-dist.mjs";
     OPENCLAW_ALIGN_PACKAGE_MANIFEST_SCRIPT = "${../scripts}/align-openclaw-package-manifest.mjs";
     STDENV_SETUP = "${stdenv}/setup";
   };
