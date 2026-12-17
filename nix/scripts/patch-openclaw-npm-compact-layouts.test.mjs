@@ -28,7 +28,10 @@ for (const [version, fixture] of Object.entries(fixtures)) {
     for (const name of sealedWorkers) modules.set(name, `// sealed worker\n${oauth}\n${ownership}`);
     for (const [name, source] of modules) fs.writeFileSync(path.join(dist, name), source);
     const sources = verifyCompactNpmContract(modules);
-    assert.equal(functionDeclaration(sources.ownership, "checkPathStatAndPermissions"), ownership);
+    const native = version === "2026.12.13";
+    const permissions = functionDeclaration(sources.ownership, "checkPathStatAndPermissions");
+    if (native) assert.match(permissions, /!isTrustedNixStorePluginRoot\(\{rootDir:e.rootDir,env:e.env\}\)/);
+    else assert.equal(permissions, ownership);
     const patcher = new URL("./patch-openclaw-npm-dist.mjs", import.meta.url);
     const run = () => spawnSync(process.execPath, [patcher.pathname], {
       encoding: "utf8", env: { ...process.env, ...trustedEnv, OPENCLAW_PACKAGE_ROOT: root },
@@ -36,7 +39,7 @@ for (const [version, fixture] of Object.entries(fixtures)) {
     const result = run();
     assert.equal(result.status, 0, result.stderr);
     const changed = [...modules].filter(([name, source]) => fs.readFileSync(path.join(dist, name), "utf8") !== source).map(([name]) => name);
-    const targets = ["ownership", "install", "oauth", "oauthStore", "gitShim"].filter((key) => key in compactLayouts[version]);
+    const targets = native ? ["install", "gitShim"] : ["ownership", "install", "oauth", "oauthStore", "gitShim"].filter((key) => key in compactLayouts[version]);
     assert.deepEqual(changed.sort(), targets.map((key) => compactLayouts[version][key][0]).sort());
     for (const name of sealedWorkers) assert.equal(fs.readFileSync(path.join(dist, name), "utf8"), modules.get(name));
     const patched = new Map([...modules.keys()].map((name) => [name, fs.readFileSync(path.join(dist, name), "utf8")]));
@@ -60,7 +63,7 @@ for (const [version, fixture] of Object.entries(fixtures)) {
 }
 
 test("compact layouts reject mixed release targets and ambiguous ownership", () => {
-  for (const [oldVersion, currentVersion] of [["2026.12.2", "2026.12.3"], ["2026.12.3", "2026.12.6"], ["2026.12.6", "2026.12.8"], ["2026.12.8", "2026.12.9"], ["2026.12.9", "2026.12.11"], ["2026.12.11", "2026.12.12"]]) {
+  for (const [oldVersion, currentVersion] of [["2026.12.2", "2026.12.3"], ["2026.12.3", "2026.12.6"], ["2026.12.6", "2026.12.8"], ["2026.12.8", "2026.12.9"], ["2026.12.9", "2026.12.11"], ["2026.12.11", "2026.12.12"], ["2026.12.12", "2026.12.13"]]) {
     const old = compactLayouts[oldVersion];
     const current = compactLayouts[currentVersion];
     for (const key of ["ownership", "install", "oauth", "reload"]) {
@@ -100,17 +103,20 @@ async function assertIssuerBoundOAuth(patched, layout) {
     TOKEN_EXPIRY_SKEW_MS: 30000,
     randomUUID: () => "synthetic-state",
   });
-  const helpers = ["usableUntil", "isStoredMcpOAuthAccessTokenUsable"].filter((name) => helperSource.includes("function " + name + "("));
+  const helpers = ["hasMcpOAuthIssuer", "usableUntil", "isStoredMcpOAuthAccessTokenUsable"].filter((name) => helperSource.includes("function " + name + "("));
   vm.runInContext([
     ...helpers.map((name) => functionDeclaration(helperSource, name)),
     ...["canReuseStoredTokens", "createMcpOAuthClientProvider", "resolveMcpOAuthAccessToken"].map((name) => functionDeclaration(oauthSource, name)),
   ].join("\n"), context);
-  const client = await context.createMcpOAuthClientProvider({ identity: { storeKey: "synthetic" }, lease: { assertOwned: async () => {} } });
-  const login = await context.createMcpOAuthClientProvider({ identity: { storeKey: "synthetic" }, lease: { assertOwned: async () => {} }, login: { assertCurrent() {} }, allowAuthorizationRedirect: true });
+  const client = await context.createMcpOAuthClientProvider({ storeContext: { admission: {} }, identity: { storeKey: "synthetic" }, lease: { assertOwned: async () => {} } });
+  const login = await context.createMcpOAuthClientProvider({ storeContext: { admission: {} }, identity: { storeKey: "synthetic" }, lease: { assertOwned: async () => {} }, login: { assertCurrent() {} }, allowAuthorizationRedirect: true });
   for (const issuer of [undefined, null, "", 123, "https://auth.example.test"]) {
     const valid = typeof issuer === "string" && issuer.length > 0;
     store = { clientInformation: { issuer }, tokens: { issuer, access_token: "synthetic" }, tokenExpiresAt: Date.now() + 600000 };
-    assert.equal(Boolean(await client.clientInformation()), valid);
+    if (!valid && helpers.includes("hasMcpOAuthIssuer")) {
+      await assert.rejects(client.clientInformation(), /requires OAuth/);
+      assert.equal(await login.clientInformation(), undefined);
+    } else assert.equal(Boolean(await client.clientInformation()), valid);
     assert.equal(Boolean(await client.tokens()), valid);
     if (valid) await assert.rejects(login.state(), /Existing authentication/);
     else assert.equal(await login.state(), "synthetic-state");

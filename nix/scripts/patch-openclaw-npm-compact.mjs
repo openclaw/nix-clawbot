@@ -16,6 +16,19 @@ export const compactContracts = {
 };
 
 export const compactLayouts = {
+  "2026.12.13": {
+    policy: ["hardlink-policy-AnWaUzPG.mjs", "c27387f432a9a1dda102e610b3f982873b86ba5b8cf8be0385066e09b605b06a"],
+    paths: ["paths-DfmvxfIV.mjs", "b2620cf286e8e5750e62ba4ce69fe63975a185965c79298fa78d1bc3d179ce9c"],
+    cache: ["plugin-cache-files-CEGkxpj5.mjs", "e3b30ec04bb93a8a481d090af0d582069f5254685824a4a7bd764fd2919326e7"],
+    ownership: ["discovery-BZJqL-Zw.mjs", "bf0a5f70062508e6ca163d6a56892b4bee9db08ba8ed50089cf8aac6165a4130"],
+    install: ["missing-configured-plugin-install-B8jUEPZD.mjs", "39a3dae01189d9c92a471cd7a70b6bde19e9b142935938939f16fca312b85467"],
+    oauth: ["mcp-oauth-pmds6Jk0.mjs", "789d9deda12bed545cbd7c9c52c0a86a6795e2d7950a88e4ef08eafe10321caf"],
+    oauthStore: ["mcp-oauth-store-Hm7VmbXH.mjs", "4ef786d21e2420ef6e9810ac3bf405a5b32b79e26ba4d9709e7fd4ef11c4e0d8"],
+    assets: ["control-ui-assets-CppTmEMZ.mjs", "3c00f8a7480a5fabdc6b078b7624921a5391abf41346281d1fcdbec0a6ff5557"],
+    pluginAssets: ["control-ui-assets-C3RZ59cq.mjs", "4bc0479453eb99d497c46a6633af1a670155d4d21143c14caf1299fa1877af68"],
+    reload: ["control-ui-plugin-assets-B9Q_si1c.mjs", "565c9ef276309b8a5482436e0a0f6e39086dcc956dad54aa9feddec7807e4edd"],
+    gitShim: ["agent-git-shim-install-CKJ10Ndi.mjs", "0c772b71134a112753bc321b5576c900e4954d9b2882ec4de4aba7d5f2870b4f"],
+  },
   "2026.12.12": {
     policy: ["hardlink-policy-CUn2N3yV.mjs", "dce493681a6663bb17d4fe242413eb721985444a09576d23dbf5a408f00cb70c"],
     paths: ["paths-DByYcLX1.mjs", "1ca7224efcf47146f5956b2424bf9d7f47e73e92a2495bcc7bdb60c997fc60c7"],
@@ -126,10 +139,6 @@ function replaceOnce(source, before, after, label) {
 }
 
 export function transformCompactNpmSources(sources, env = process.env) {
-  const ownership = replaceOnce(sources.ownership,
-    'e.origin!==`bundled`&&e.uid!==null&&typeof i.uid===`number`',
-    'e.origin!==`bundled`&&e.uid!==null&&shouldRejectHardlinkedPluginFiles(e)&&typeof i.uid===`number`',
-    "ownership");
   let install = sources.install;
   const repairLoops = [
     "for(const t of o.collectInstallCandidates(O,A))",
@@ -139,6 +148,15 @@ export function transformCompactNpmSources(sources, env = process.env) {
   for (const loop of ["for(const e of a.collectInstallCandidates(s,f))", ...repairLoops]) {
     install = replaceOnce(install, loop, `if((e.env??process.env).OPENCLAW_NIX_MODE!=="1")${loop}`, "candidate loop");
   }
+  // The verified graph now ships both guards natively. Do not rewrite their owners.
+  if (sources.ownership.includes("!isTrustedNixStorePluginRoot(") &&
+      sources.oauthStore?.includes("function hasMcpOAuthIssuer(")) {
+    return { install, gitShim: patchAgentGitInstaller(sources.gitShim, env) };
+  }
+  const ownership = replaceOnce(sources.ownership,
+    'e.origin!==`bundled`&&e.uid!==null&&typeof i.uid===`number`',
+    'e.origin!==`bundled`&&e.uid!==null&&shouldRejectHardlinkedPluginFiles(e)&&typeof i.uid===`number`',
+    "ownership");
   const helper = sources.oauthStore === undefined ? "oauth" : "oauthStore";
   const oauthSources = { oauth: sources.oauth, [helper]: sources[helper] };
   for (const [key, before, after, label] of [

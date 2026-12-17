@@ -80,3 +80,31 @@ test(`${version}: Git installer ignores hostile PATH tools and skips script Git 
   }
 });
 }
+
+test("Node host installer binds Nix tools without leaking host paths to the container", async (t) => {
+  const fixture = JSON.parse(fs.readFileSync(new URL("./fixtures/compact-npm/2026.12.13.json", import.meta.url), "utf8"));
+  const source = fixture["agent-git-shim-install-CKJ10Ndi.mjs"];
+  const patched = patchAgentGitInstaller(source, { OPENCLAW_COREUTILS_BIN: "/trusted/bin", OPENCLAW_GNUSED_BIN: "/trusted/bin" });
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "openclaw-node-installer-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const modulePath = path.join(root, "installer.mjs");
+  const imports = `import { writeFile as writeTextAtomic } from "node:fs/promises";
+    ${legacy.split("\n")[1]}`;
+  fs.writeFileSync(modulePath, patched.replace(/^import.*?;import.*?;/, () => imports));
+  const { n: install, t: copy } = await import(pathToFileURL(modulePath).href);
+  fs.symlinkSync(process.execPath, path.join(root, "git"));
+  const host = path.join(root, "host");
+  await install(host, root);
+  const wrapper = path.join(host, "git");
+  const text = fs.readFileSync(wrapper, "utf8");
+  assert.ok(text.includes(`nix_git_date="/trusted/bin/date";nix_git_timeout="/trusted/bin/timeout";git="${root}/git"`));
+  assert.ok(text.includes('command -p "$nix_git_date"'));
+  assert.ok(text.includes('command -p -v "$nix_git_timeout"'));
+  const container = path.join(root, "container");
+  const result = spawnSync("/bin/sh", ["-c", copy(container, wrapper)], { encoding: "utf8", env: { PATH: root } });
+  assert.equal(result.status, 0, result.stderr);
+  const portable = fs.readFileSync(path.join(container, "git"), "utf8");
+  assert.ok(!portable.includes("/trusted/bin"));
+  assert.ok(portable.includes('nix_git_date="date";nix_git_timeout="timeout";git='));
+  assert.equal(portable.split("\n").slice(2).join("\n"), text.split("\n").slice(2).join("\n"));
+});

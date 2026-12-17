@@ -10,8 +10,13 @@ const reload = read("gateway/control-ui-plugin-assets.ts");
 const discovery = read("plugins/discovery.ts");
 const legacy = discovery.includes("function findCandidateBlockIssue(");
 const policyImport = 'import { shouldRejectHardlinkedPluginFiles } from "./hardlink-policy.js";';
-if (!legacy) assert.equal(discovery.split(policyImport).length, 2, "expected exactly one source hardlink policy import");
-const patches = [legacy
+const nativeOwnership = discovery.includes("!isTrustedNixStorePluginRoot(");
+if (nativeOwnership) {
+  assert.match(discovery, /import \{\s*isTrustedNixStorePluginRoot,\s*shouldRejectHardlinkedPluginFiles,?\s*\} from "\.\/hardlink-policy\.js";/);
+  assert.ok(discovery.includes("!isTrustedNixStorePluginRoot({ rootDir: params.rootDir, env: params.env })"));
+  assert.ok(read("plugins/hardlink-policy.ts").includes("return resolveIsNixMode(params.env) && isNixStorePluginRoot(params.rootDir);"));
+} else if (!legacy) assert.equal(discovery.split(policyImport).length, 2, "expected exactly one source hardlink policy import");
+const patches = nativeOwnership ? [] : [legacy
   ? process.env.PATCH_NIX_STORE_PLUGIN_OWNERSHIP
   : process.env.PATCH_NIX_STORE_PLUGIN_OWNERSHIP_DIRECT];
 if (assets.includes("options.rejectHardlinks")) {
@@ -40,6 +45,6 @@ if (!dryRun.length) {
     const result = spawnSync("patch", ["--batch", "--fuzz=0", "-p1", "-i", patch], { encoding: "utf8" });
     assert.equal(result.status, 0, result.stdout + result.stderr);
   }
-  if (!legacy) writeFileSync("src/plugins/discovery.ts", read("plugins/discovery.ts").replace(policyImport,
+  if (!legacy && !nativeOwnership) writeFileSync("src/plugins/discovery.ts", read("plugins/discovery.ts").replace(policyImport,
     'import { isTrustedNixStorePluginRoot, shouldRejectHardlinkedPluginFiles } from "./hardlink-policy.js";'));
 }

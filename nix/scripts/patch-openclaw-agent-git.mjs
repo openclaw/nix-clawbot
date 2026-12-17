@@ -8,6 +8,19 @@ export function patchAgentGitInstaller(source, env = process.env) {
       throw new Error("OpenClaw Git shim requires absolute trusted utility directories");
     }
   }
+  // Node installs the host shim; the container still copies its body from line three.
+  if (source.includes("async function installAgentGitShim(e,t){")) {
+    const host = String.raw`#!/bin/sh\ngit="`;
+    const container = String.raw`printf '#!/bin/sh\\ngit="'`;
+    for (const [token, count] of [[host, 1], [container, 1], ["command -p date", 2], ["command -p -v timeout", 1]]) {
+      if (source.split(token).length !== count + 1) throw new Error(`OpenClaw Git shim ${token} contract is unsupported`);
+    }
+    return source
+      .replace(host, `#!/bin/sh\\nnix_git_date="${coreutils}/date";nix_git_timeout="${coreutils}/timeout";git="`)
+      .replace(container, `printf '#!/bin/sh\\\\nnix_git_date="date";nix_git_timeout="timeout";git="'`)
+      .replaceAll("command -p date", 'command -p "$nix_git_date"')
+      .replace("command -p -v timeout", 'command -p -v "$nix_git_timeout"');
+  }
   const usesPortableDate = !source.includes("command -p realpath");
   const counts = { ...(usesPortableDate ? { date: 2 } : { realpath: 1 }), od: 1, mkdir: 2, mktemp: 2, rm: 1, sed: 1, tail: 1, cat: 1, chmod: 2, mv: 2 };
   for (const [tool, count] of Object.entries(counts)) {

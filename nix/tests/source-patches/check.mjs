@@ -33,7 +33,7 @@ try {
   }
   fs.writeFileSync(discoveryPath, originalDiscovery);
   const wrongImport = originalDiscovery.replace(
-    'import { shouldRejectHardlinkedPluginFiles } from "./hardlink-policy.js";',
+    /import \{\s*(?:isTrustedNixStorePluginRoot,\s*)?shouldRejectHardlinkedPluginFiles,?\s*\} from "\.\/hardlink-policy\.js";/,
     'import { unrelatedPolicy } from "./hardlink-policy.js";',
   );
   if (wrongImport !== originalDiscovery) {
@@ -71,7 +71,7 @@ try {
     : `function findCandidateBlockIssue(params) {
         const resolved = params.source, resolvedRoot = params.rootDir;
         const ownershipUid = params.ownershipUid, env = params.env;
-        return ${discovery.match(/const issue =\s*([\s\S]*?);\n/)?.[1]};
+        return ${discovery.match(/const issue =\s*(checkSourceEscapesRoot\([\s\S]*?);\n/)?.[1]};
       }`;
   assert.ok(permissions && candidate, "expected source ownership checks");
   const code = stripTypeScriptTypes([policy, permissions, candidate].join("\n"));
@@ -84,7 +84,7 @@ try {
     resolveIsNixMode: (env = testEnv) => env.OPENCLAW_NIX_MODE === "1",
     pluginCacheRealpathSync: (file) => realpaths.get(file) ?? file,
     pluginCacheStatSync: () => stat,
-    currentUid: (uid) => uid,
+    currentUid: (uid = 1000) => uid,
     formatPosixMode: (mode) => mode.toString(8),
     checkSourceEscapesRoot: () => null,
     fs: { chmodSync: () => { throw new Error("fixture cannot chmod"); } },
