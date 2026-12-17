@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/venice-provider";
-  version = "2026.12.13";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/venice-provider/-/venice-provider-2026.12.13.tgz";
-  npmIntegrity = "sha512-r2T+zaWPQvwPJ9SKcRA5WuzwBEFd1EvpBB4CstTP/DEM4a/OwoV6gw7SvRapJwxeyHMQ3ZwBpvLpg/m3jU+qiA==";
-  npmShasum = "f9f566008a73b5aa2ec708abad38df098e26c244";
-  nixHash = "sha256-63TNV1cJJN46cFxegl5Yx/4BiHKrpj8YDyZXHO2Lqk8=";
+  version = "2026.12.14";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/venice-provider/-/venice-provider-2026.12.14.tgz";
+  npmIntegrity = "sha512-6vGr34eHriENweLDQZfN0WtjUBGR0Fv/2/6SQxm64kas07bwKiM8apZbT9vDU+azPinRjNGlirHwmdNZK72CFw==";
+  npmShasum = "ac0fbce5fc7467c42552f452849f1893229b8c23";
+  nixHash = "sha256-O/VwzpoedMd/LZnKp7hKKMIoa4ceKE8QPcnEqvR3lM8=";
   dependencyMode = "none";
   manifestId = "venice";
-  openclawCompat = ">=2026.12.13";
-  peerOpenClaw = ">=2026.12.13";
+  openclawCompat = ">=2026.12.14";
+  peerOpenClaw = ">=2026.12.14";
   runtimeExtensions = [
     "./dist/index.js"
   ];
