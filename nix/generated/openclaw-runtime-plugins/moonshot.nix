@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/moonshot-provider";
-  version = "2026.12.12";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/moonshot-provider/-/moonshot-provider-2026.12.12.tgz";
-  npmIntegrity = "sha512-GXiBfdG/53iqxlE6Qs0pRgOFHIWULBA7Jjjt2pqP7L/VRQrJEJDnNmpJKi4nonx9kiGNyC1Z/wBxdJYBEQi49g==";
-  npmShasum = "a9e0d83fb0657193e11fdd2c683f40dbc705dbeb";
-  nixHash = "sha256-ju6USbmzNli/oqu6paT54HgQ3INwU+JkzZStgEjf9Mo=";
+  version = "2026.12.13";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/moonshot-provider/-/moonshot-provider-2026.12.13.tgz";
+  npmIntegrity = "sha512-Gx9mD/rojvbAyXQv2t66oHIqjdIoQeQDVQ6BLGEGnyeRLhKuRweoczsA5KSMXDGDchoS44LpBVWJWcPHAzCltA==";
+  npmShasum = "7f667c2742d41424bfa6b2e0e7bd7940251c0ed8";
+  nixHash = "sha256-JGfdtqF1bxf6hNoCgpDdER8uQV1saknlBQ9gG9for+A=";
   dependencyMode = "none";
   manifestId = "moonshot";
-  openclawCompat = ">=2026.12.12";
-  peerOpenClaw = ">=2026.12.12";
+  openclawCompat = ">=2026.12.13";
+  peerOpenClaw = ">=2026.12.13";
   runtimeExtensions = [
     "./dist/index.js"
   ];
