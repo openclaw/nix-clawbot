@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/stepfun-provider";
-  version = "2026.12.13";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/stepfun-provider/-/stepfun-provider-2026.12.13.tgz";
-  npmIntegrity = "sha512-HwxXa/7V68uLE7mvVe+9pOiDktp0l53tNDPWUdph2CVg6MwJbtfCCzMKE8Mnc7/+v4nHYdAgHkks1dbrx/Ib3g==";
-  npmShasum = "7c4bab0894c6bdd9ae147dc9e9c0646fe30e10ed";
-  nixHash = "sha256-EfI6hoz98BUjLTsuPM0OHqtmx5I4NqBGegWhif5WtA0=";
+  version = "2026.12.14";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/stepfun-provider/-/stepfun-provider-2026.12.14.tgz";
+  npmIntegrity = "sha512-ti854uksgaV/QhFN5fRZpkO6A08coaGX7BH/cHfnFSXrV5jo0gVERSLh/D+lU5qmzoC60AFncvp2TM4UChlJyg==";
+  npmShasum = "9bb51945767934b454b46ae59c9a98ca5b632d3a";
+  nixHash = "sha256-i3PHaJvL2KQ3/hk3cFprcFjImONaVFLJk93ZcvIo+so=";
   dependencyMode = "none";
   manifestId = "stepfun";
-  openclawCompat = ">=2026.12.13";
-  peerOpenClaw = ">=2026.12.13";
+  openclawCompat = ">=2026.12.14";
+  peerOpenClaw = ">=2026.12.14";
   runtimeExtensions = [
     "./dist/index.js"
   ];

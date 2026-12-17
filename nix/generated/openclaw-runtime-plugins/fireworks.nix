@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/fireworks-provider";
-  version = "2026.12.13";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/fireworks-provider/-/fireworks-provider-2026.12.13.tgz";
-  npmIntegrity = "sha512-b2TIRDVyr4AvhYGUVNgPfolxd02YnZlM+ypK4j7cXd7czIyXgwycGKJLSOoUKdqMDc77D6VNkN4e/Xl5O8vatg==";
-  npmShasum = "845d898d4949afb22b685356a1eb28b1fcef700f";
-  nixHash = "sha256-9HgbmHDVVl13yjS416lQeU7gH9VpglCelc7IVqy0zIU=";
+  version = "2026.12.14";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/fireworks-provider/-/fireworks-provider-2026.12.14.tgz";
+  npmIntegrity = "sha512-K35tm7ZbjWTVQzW/sPae85oAK94wWYo5OaszidM1mXuQhFhoT0cz2gAEv61o6Rta91OK1IDK71i35iMnyYaLxQ==";
+  npmShasum = "e23b2f80916892f44f2df31f283f09d871c2c05c";
+  nixHash = "sha256-S4fugopLm8lsCCRrf5uIbzM9wlOfbYnHTdHbVoDxQbE=";
   dependencyMode = "none";
   manifestId = "fireworks";
-  openclawCompat = ">=2026.12.13";
-  peerOpenClaw = ">=2026.12.13";
+  openclawCompat = ">=2026.12.14";
+  peerOpenClaw = ">=2026.12.14";
   runtimeExtensions = [
     "./dist/index.js"
   ];
