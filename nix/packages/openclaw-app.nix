@@ -6,11 +6,11 @@
 
 stdenvNoCC.mkDerivation {
   pname = "openclaw-app";
-  version = "2026.12.14";
+  version = "2026.12.15";
 
   src = fetchzip {
-    url = "https://github.com/openclaw/openclaw/releases/download/v2026.12.14/OpenClaw-2026.12.14.zip";
-    hash = "sha256-hnWD5N4vj1QEOyZvzvLm2PkX1yTdOJLA70QWzxq99s0=";
+    url = "https://github.com/openclaw/openclaw/releases/download/v2026.12.15/OpenClaw-2026.12.15.zip";
+    hash = "sha256-eziPK87jo2yMLa/dW7TqUH+X1Xv3JscihF7NjK9JEpo=";
     stripRoot = false;
   };
 
