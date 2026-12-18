@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.9.8";
   expectedIntegrity = "";
   packageName = "@openclaw/zalo";
-  version = "2026.12.14";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/zalo/-/zalo-2026.12.14.tgz";
-  npmIntegrity = "sha512-hUTCWdKo07oNKzBL3GdxeFf5yRgtfc1gsB/whaO7MMqVQACtw4/UdMy4zkQfkH20/tozEUDEJ9LgENP71spvPg==";
-  npmShasum = "162aa40385ac60490b3851cd2ba5429a409729db";
-  nixHash = "sha256-KFz4TdDfG+NUNr5CE2mezzJSdnM9t096FG9HDZC5pA8=";
+  version = "2026.12.15";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/zalo/-/zalo-2026.12.15.tgz";
+  npmIntegrity = "sha512-8vIoocbbP9+pt41Vr/nNGTOvTl09anixZS9pxwYUeX3QuQsj8fn+UlKyHb0YR1DsxcFJT3ZnaW7bJtlHxdNgTw==";
+  npmShasum = "aa7196c8316b72f1ea6dfe96ef721b28408a0fd2";
+  nixHash = "sha256-vz+J21hkCZes+eayjC+nx/O8fVj3dKD37EdRGMjOHVA=";
   dependencyMode = "bundled";
   manifestId = "zalo";
-  openclawCompat = ">=2026.12.14";
-  peerOpenClaw = ">=2026.12.14";
+  openclawCompat = ">=2026.12.15";
+  peerOpenClaw = ">=2026.12.15";
   runtimeExtensions = [
     "./dist/index.js"
   ];
