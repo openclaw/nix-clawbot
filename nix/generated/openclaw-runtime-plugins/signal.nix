@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/signal";
-  version = "2026.12.14";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/signal/-/signal-2026.12.14.tgz";
-  npmIntegrity = "sha512-BBpKf9UJE10pVtUwe0NyWmLoAgLWCXF3iI0bTpZVMheu4ubozBN8FfVriMszLB15nENcnqM4iTRQmNHdWE5fag==";
-  npmShasum = "2036bcb9d6b7396f81201ae7123cb898f1795a48";
-  nixHash = "sha256-vaAbGWOOn0i1zjtg/7WuUV5ZeBTaCvx1O2pLxwdOqt0=";
+  version = "2026.12.15";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/signal/-/signal-2026.12.15.tgz";
+  npmIntegrity = "sha512-X99rSUZ94Wka6APTKz+L5WUeQOhQIGbISmuI7YPxNVlcdYdoaCXl8H15059lsU6X8UZXBhAb2yNOlssiBT4uHA==";
+  npmShasum = "7aa513a07b6dc2ff5b8cddb592a0623245bf364a";
+  nixHash = "sha256-7BWnB3CFl3rU7XZVWj34XqkZ8gkUM1OEW5r4BSw++IA=";
   dependencyMode = "bundled";
   manifestId = "signal";
-  openclawCompat = ">=2026.12.14";
-  peerOpenClaw = ">=2026.12.14";
+  openclawCompat = ">=2026.12.15";
+  peerOpenClaw = ">=2026.12.15";
   runtimeExtensions = [
     "./dist/index.js"
   ];

@@ -1,4 +1,4 @@
-# Generated from upstream OpenClaw schema at rev 2b74bd89eaeb454340f892c909d8c50dba9dff15. DO NOT EDIT.
+# Generated from upstream OpenClaw schema at rev 5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8. DO NOT EDIT.
 # Generator: nix/scripts/generate-config-options.ts
 { lib }:
 let
@@ -450,6 +450,10 @@ in
           default = null;
         };
       }; });
+        default = null;
+      };
+      modelProfile = lib.mkOption {
+        type = t.nullOr (t.oneOf [ (t.enum [ "auto" ]) (t.str) ]);
         default = null;
       };
       modelSelectionScope = lib.mkOption {
@@ -1376,6 +1380,10 @@ in
       }; });
         default = null;
       };
+      modelProfile = lib.mkOption {
+        type = t.nullOr (t.oneOf [ (t.enum [ "auto" ]) (t.str) ]);
+        default = null;
+      };
       models = lib.mkOption {
         type = t.nullOr (t.attrsOf (t.submodule { options = {
         agentRuntime = lib.mkOption {
@@ -1784,6 +1792,10 @@ in
         };
         delegateToolsTo = lib.mkOption {
           type = t.nullOr (t.listOf (t.str));
+          default = null;
+        };
+        delegateToolsWithoutOwnAllowlist = lib.mkOption {
+          type = t.nullOr (t.bool);
           default = null;
         };
         delegationMode = lib.mkOption {
@@ -6917,6 +6929,10 @@ in
           type = t.nullOr (t.int);
           default = null;
         };
+        detachArchivedAfterDays = lib.mkOption {
+          type = t.nullOr (t.int);
+          default = null;
+        };
         enabled = lib.mkOption {
           type = t.nullOr (t.bool);
           default = null;
@@ -6950,6 +6966,14 @@ in
       };
       resetArchiveRetention = lib.mkOption {
         type = t.nullOr (t.oneOf [ (t.oneOf [ (t.str) (t.number) ]) (t.enum [ false ]) ]);
+        default = null;
+      };
+      trajectoryArchiveGuard = lib.mkOption {
+        type = t.nullOr (t.bool);
+        default = null;
+      };
+      trajectoryMaxBytes = lib.mkOption {
+        type = t.nullOr (t.oneOf [ (t.str) (t.number) ]);
         default = null;
       };
     }; });
