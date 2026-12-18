@@ -50,6 +50,7 @@ let
     ]
     ++ lib.optionals includePluginChecks [
       workspace.customPluginCheck
+      workspace.packagedSkillCheck
       workspace.multiAgentPluginSkillCheck
       workspace.duplicateSkillCheck
       workspace.userPluginSkillCollisionCheck

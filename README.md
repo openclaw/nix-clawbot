@@ -1221,7 +1221,9 @@ remains separate from backend support.
 
 **Default first-party tools** come from `nix-openclaw-tools`: gogcli (`gog`), goplaces, summarize, camsnap, sonoscli.
 
-**Optional bundled plugins** add their own packages when enabled: discrawl, wacrawl, peekaboo, poltergeist, sag, imsg.
+**Optional bundled plugins** add their own packages when enabled: agentrinse, discrawl, wacrawl, peekaboo, poltergeist, sag, imsg.
+
+Set `programs.openclaw.bundledPlugins.agentrinse.enable = true;` to give the instance the AgentRinse CLI and its storage audit skill.
 
 ### NixOS gateway `servicePath` and login shells
 
