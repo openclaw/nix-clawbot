@@ -41,6 +41,10 @@ let
     in
     "${frontmatter}\n\n${body}\n";
 
+  # The name is a label in the duplicate map. The skill source below carries
+  # the dependency on its package through to activation.
+  pluginSkillName = skill: builtins.unsafeDiscardStringContext (builtins.baseNameOf skill);
+
   duplicateSkillAssertion =
     let
       targetsForInstance =
@@ -48,7 +52,7 @@ let
         let
           userTargets = map (skill: skill.name) cfg.skills;
           pluginsForInstance = plugins.resolvedPluginsByInstance.${instName} or [ ];
-          pluginTargets = lib.flatten (map (p: map builtins.baseNameOf p.skills) pluginsForInstance);
+          pluginTargets = lib.flatten (map (p: map pluginSkillName p.skills) pluginsForInstance);
         in
         map (name: "${instName}:${name}") (userTargets ++ pluginTargets);
       skillTargetsByInstance = lib.flatten (lib.mapAttrsToList targetsForInstance enabledInstances);
@@ -98,13 +102,23 @@ let
           pluginsForInstance = plugins.resolvedPluginsByInstance.${instName} or [ ];
           pluginSkillDirs =
             plugin:
-            map (skill: {
-              name = builtins.baseNameOf skill;
-              source = builtins.path {
-                name = "openclaw-plugin-skill-${builtins.baseNameOf skill}";
-                path = skill;
-              };
-            }) plugin.skills;
+            map (
+              skill:
+              let
+                name = pluginSkillName skill;
+              in
+              {
+                inherit name;
+                source =
+                  if builtins.isString skill && builtins.hasContext skill then
+                    skill
+                  else
+                    builtins.path {
+                      name = "openclaw-plugin-skill-${name}";
+                      path = skill;
+                    };
+              }
+            ) plugin.skills;
           userSkillDirs = map (skill: {
             inherit (skill) name;
             source = sourceFor skill;

@@ -31,6 +31,14 @@ let
       "ok"
   );
 
+  packagedSkillEval = moduleEval {
+    bundledPlugins.agentrinse.enable = true;
+    bundledPlugins.goplaces.enable = false;
+  };
+  packagedSkillCheck = builtins.deepSeq packagedSkillEval.config.home.activation.openclawSkills.data (
+    requireNoAssertionFailures "package-provided AgentRinse skill" packagedSkillEval
+  );
+
   multiAgentPluginSkillEval = moduleEval {
     customPlugins = [
       { source = alphaPluginSource; }
@@ -300,6 +308,7 @@ in
 {
   inherit
     customPluginCheck
+    packagedSkillCheck
     multiAgentPluginSkillCheck
     duplicateSkillCheck
     userPluginSkillCollisionCheck
