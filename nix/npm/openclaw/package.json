@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "dependencies": {
-    "openclaw": "2026.12.15"
+    "openclaw": "2026.12.16"
   },
   "overrides": {
     "@hono/node-server": "2.1.11",

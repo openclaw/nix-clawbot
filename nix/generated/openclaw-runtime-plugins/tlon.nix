@@ -13,26 +13,26 @@
   minHostVersion = ">=2026.4.10";
   expectedIntegrity = "";
   packageName = "@openclaw/tlon";
-  version = "2026.12.15";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/tlon/-/tlon-2026.12.15.tgz";
-  npmIntegrity = "sha512-m3BUKFgT8fV0aJQCq/zEc/gM2pfyFJLZTYlVqva1issR/5YLoXlIBeCTuquWnp5iboS8WEtVzwRqtHm6p0MNwA==";
-  npmShasum = "3483c8e5d2dfad7e54e976e188a22e56c1f4c6d2";
-  nixHash = "sha256-uNNUKRMvhGmUqmXUJ6G4DgTv8lleHlvPMm/A69BzLXI=";
+  version = "2026.12.16";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/tlon/-/tlon-2026.12.16.tgz";
+  npmIntegrity = "sha512-tV2mZDEibKfzLjzTOV/Nyq3GCekoD8o9wnmr9PDCa0BL8i0FkMANkh3Jwo8o5WzDVHSW8UUBM7eZP+lDHq9xQA==";
+  npmShasum = "d01d692647f081395a149d018a787e3eb119c01a";
+  nixHash = "sha256-PGOeKdC4v238zSC0ylrlVRsH+xE6xR9QWgG9BVNrIWI=";
   dependencyMode = "package-lock";
-  npmDepsHash = "sha256-Aeycz+ePEER+boff2m5cW4e6GzvHTGiu+uvTo4P+zPA=";
+  npmDepsHash = "sha256-zaIgX7QJ6sGjrOiSE6QFc7kD91z8lKBC9WmM/WG3iBQ=";
   npmPackageLockFile = "tlon.package-lock.json";
-  npmPackageLockSha256 = "cbbef2d39e5dc9945562c4ce164a9ed0a2e4c4594e043e91657f4ae029858a1f";
+  npmPackageLockSha256 = "5ae6f043bff66eff16828cef525106ed7d5545d98ad37cbe02a2e19b3c49ed50";
   npmPackageLockEvidence = {
-    assetName = "openclaw-2026.12.15-dependency-evidence.zip";
-    assetUrl = "https://github.com/openclaw/openclaw/releases/download/v2026.12.15/openclaw-2026.12.15-dependency-evidence.zip";
-    assetNixHash = "sha256-/zoEip1QON3j+T9GukAqwxRmjNKXhVAjqd96z84cS5w=";
+    assetName = "openclaw-2026.12.16-dependency-evidence.zip";
+    assetUrl = "https://github.com/openclaw/openclaw/releases/download/v2026.12.16/openclaw-2026.12.16-dependency-evidence.zip";
+    assetNixHash = "sha256-N6nGw9FGny5Fw24dA4RPalVIOzk59lAY3Cx0gcL2qeY=";
     source = "release";
-    sourceSha = "5a832c27afe8ceb5d5b6b5c215d6f2199bf7d7a8";
-    generatedAt = "2026-12-17T15:17:10.509Z";
+    sourceSha = "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76";
+    generatedAt = "2026-12-19T04:45:59.952Z";
   };
   manifestId = "tlon";
-  openclawCompat = ">=2026.12.15";
-  peerOpenClaw = ">=2026.12.15";
+  openclawCompat = ">=2026.12.16";
+  peerOpenClaw = ">=2026.12.16";
   runtimeExtensions = [
     "./dist/index.js"
   ];

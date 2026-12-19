@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.5.12-beta.1";
   expectedIntegrity = "";
   packageName = "@openclaw/amazon-bedrock-provider";
-  version = "2026.12.15";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/amazon-bedrock-provider/-/amazon-bedrock-provider-2026.12.15.tgz";
-  npmIntegrity = "sha512-VMOPhFSQU4251iah6YiRlFTE43XSBCohzXj0B3VRJhbnAhi+CNvjQtmQUYd7mfI1T5oJRIlSSQL1rYWAozQN+g==";
-  npmShasum = "c17087f5aa4299b82962652b7346a085422435fa";
-  nixHash = "sha256-bagWC1Chr1FHZnA5h2L6qEtB9aRj3iGsYohnKJtB3E0=";
+  version = "2026.12.16";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/amazon-bedrock-provider/-/amazon-bedrock-provider-2026.12.16.tgz";
+  npmIntegrity = "sha512-B9nsSxPGEh+7xTnzjvacONwziRVhxStNb4HodhCzhq79hms2t75RXxb95xlpsJ42k+MHWbHy3KzvVVoYDJ5hOA==";
+  npmShasum = "cf847be817fd0bb71ebfc2cdb36ba347add05eee";
+  nixHash = "sha256-YTEAhpPTBRjcs7mlvTXM7kFwQolwVhiwKuc3mjXUFSE=";
   dependencyMode = "bundled";
   manifestId = "amazon-bedrock";
-  openclawCompat = ">=2026.12.15";
-  peerOpenClaw = ">=2026.12.15";
+  openclawCompat = ">=2026.12.16";
+  peerOpenClaw = ">=2026.12.16";
   runtimeExtensions = [
     "./dist/index.js"
   ];

@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.8";
   expectedIntegrity = "";
   packageName = "@openclaw/exa-plugin";
-  version = "2026.12.15";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/exa-plugin/-/exa-plugin-2026.12.15.tgz";
-  npmIntegrity = "sha512-wnyqoz1SuEgR1rb5Z47fhxHZMwSBR83P/GyxmWhRld3VLHfS80lvJ8F7xt4ci5Xov161ZQzUL4VM0Yu+sB/LFg==";
-  npmShasum = "1fdbdf99c017e4e17409dc0e2137a00bdc951c4d";
-  nixHash = "sha256-ns3o9bfS9omPb60OoWdgmYg3V6hTWvP5DFZWBDOJSWY=";
+  version = "2026.12.16";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/exa-plugin/-/exa-plugin-2026.12.16.tgz";
+  npmIntegrity = "sha512-dx7vqur3MtQFcVg+wUle17jqHuvr2kizFrGjgBk5iVYTyKFR4v9DhuUuEb1598olIz26Bs4BnWOPBmGaEwESgA==";
+  npmShasum = "e206d3d916b7c1019dffa11b9bf908489879b6ca";
+  nixHash = "sha256-EfWg4gFscyjv3LIoax+35gYdPYCDKe1pOR6Bfvp0K0M=";
   dependencyMode = "none";
   manifestId = "exa";
-  openclawCompat = ">=2026.12.15";
-  peerOpenClaw = ">=2026.12.15";
+  openclawCompat = ">=2026.12.16";
+  peerOpenClaw = ">=2026.12.16";
   runtimeExtensions = [
     "./dist/index.js"
   ];
