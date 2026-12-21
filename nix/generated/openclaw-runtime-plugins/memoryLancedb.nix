@@ -13,26 +13,26 @@
   minHostVersion = ">=2026.5.31";
   expectedIntegrity = "";
   packageName = "@openclaw/memory-lancedb";
-  version = "2026.12.16";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/memory-lancedb/-/memory-lancedb-2026.12.16.tgz";
-  npmIntegrity = "sha512-wpPXfm2erva4XLahitn7nu+Q8C4EZ/9PI9rONBcfwBxq3LX7wKkhWiHLAZx2yrStwFK5MSsnKIrwz6F40A024g==";
-  npmShasum = "a891d44a3e222858bfa722febd56447009a53418";
-  nixHash = "sha256-gz8eCeH82YvTyw6UDHZa+dxztfAOo5uhGvpNSwTMLRE=";
+  version = "2026.12.17";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/memory-lancedb/-/memory-lancedb-2026.12.17.tgz";
+  npmIntegrity = "sha512-+8Pz+eJA6nW3thH5gHDbu/atNZcKWDeCgnlgK4uxREdHwntvyi1f2C07WFJexaRiXTfpyReG/ena/AtO+5TM4A==";
+  npmShasum = "1e6407ef0e600b75f736f719cded1258b3085980";
+  nixHash = "sha256-Kt4YfDLe5lOOHZwIfoqd0yyNkf7Ww1ZzAPWoGFZ6080=";
   dependencyMode = "package-lock";
-  npmDepsHash = "sha256-cApaF+JSrUu73isWo+6mQe0omSRHjgiSTWWpd5E3OSE=";
+  npmDepsHash = "sha256-zPiUGqbtUfwg9sLl4xunozY6G3z6m5Wggut3Cgiq4pg=";
   npmPackageLockFile = "memoryLancedb.package-lock.json";
-  npmPackageLockSha256 = "ae94af666b2e1657b3dbc3e7a2ccff3ba23ba547782dff49705102fbba200c6b";
+  npmPackageLockSha256 = "9088c7e2d4501ca8f66f5c537367c6cd9fe376ad42a8e5bb407cdb16d0dff96b";
   npmPackageLockEvidence = {
-    assetName = "openclaw-2026.12.16-dependency-evidence.zip";
-    assetUrl = "https://github.com/openclaw/openclaw/releases/download/v2026.12.16/openclaw-2026.12.16-dependency-evidence.zip";
-    assetNixHash = "sha256-N6nGw9FGny5Fw24dA4RPalVIOzk59lAY3Cx0gcL2qeY=";
+    assetName = "openclaw-2026.12.17-dependency-evidence.zip";
+    assetUrl = "https://github.com/openclaw/openclaw/releases/download/v2026.12.17/openclaw-2026.12.17-dependency-evidence.zip";
+    assetNixHash = "sha256-8LNjnsQ8W0FXkjR5REUvE5rPWsTC+57YQcNJx877jUU=";
     source = "release";
-    sourceSha = "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76";
-    generatedAt = "2026-12-19T04:45:59.952Z";
+    sourceSha = "db01929db97d6f868691ec17d4c3dd99125ca9da";
+    generatedAt = "2026-12-21T06:54:46.166Z";
   };
   manifestId = "memory-lancedb";
-  openclawCompat = ">=2026.12.16";
-  peerOpenClaw = ">=2026.12.16";
+  openclawCompat = ">=2026.12.17";
+  peerOpenClaw = ">=2026.12.17";
   runtimeExtensions = [
     "./dist/index.js"
   ];

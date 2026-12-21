@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.7.2";
   expectedIntegrity = "";
   packageName = "@openclaw/baseten-provider";
-  version = "2026.12.16";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/baseten-provider/-/baseten-provider-2026.12.16.tgz";
-  npmIntegrity = "sha512-sLmNkrULyvW8sli20fOwQAEb0x7kuKd3NwXT32LADBqhJ19suaMFSTlll6kCLkBDLgwdrl5Wa0rnR7tlkWRZLw==";
-  npmShasum = "e8aaaaea05ccebde4a9151f952a11c4b1f2293f1";
-  nixHash = "sha256-Fvp07g+tyS6PUrqM1bJH2HKn4QVmE3YA2TlXtT9PPgM=";
+  version = "2026.12.17";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/baseten-provider/-/baseten-provider-2026.12.17.tgz";
+  npmIntegrity = "sha512-veitnSn/ClxPtmYnNQINX4YlihhR2L0RJ3eJ4xr0WHLpuY22Ow1jhajpjHmuv5xNSE68QlZvS7LwHXKTvhc+qg==";
+  npmShasum = "b6a4242d1e023b2470bd995e7cc23af30059d8b2";
+  nixHash = "sha256-kTJ4ZtwrXMCbM5x2apM68OcQmk2aljHtSVMbXVkMPsg=";
   dependencyMode = "none";
   manifestId = "baseten";
-  openclawCompat = ">=2026.12.16";
-  peerOpenClaw = ">=2026.12.16";
+  openclawCompat = ">=2026.12.17";
+  peerOpenClaw = ">=2026.12.17";
   runtimeExtensions = [
     "./dist/index.js"
   ];
