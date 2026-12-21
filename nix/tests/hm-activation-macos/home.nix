@@ -9,12 +9,15 @@ let
   openclawLib = import ../../modules/home-manager/openclaw/lib.nix {
     inherit config lib pkgs;
   };
+  gatewayAgent = config.launchd.agents.${openclawLib.cfg.instances.default.launchd.label};
 in
 {
   home = {
     username = "runner";
     homeDirectory = "/tmp/hm-activation-home";
     stateVersion = "23.11";
+    # Capture the gateway before Home Manager adds its store and certificate launchers.
+    file.".test-gateway".source = builtins.head gatewayAgent.config.ProgramArguments;
   };
   manual = {
     html.enable = false;
