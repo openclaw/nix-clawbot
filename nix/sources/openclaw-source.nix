@@ -5,10 +5,10 @@
   pnpmMajor = "12";
   applyPublicSurfaceHardlinksPatch = false;
   applySkipPluginAutoEnableNixModePatch = false;
-  releaseTag = "v2026.12.16";
-  releaseVersion = "2026.12.16";
-  runtimePluginVersion = "2026.12.16";
-  rev = "012a4574c4f1eb233ebdcdf75fc0b4fcd9786c76";
-  hash = "sha256-BKVLpEy2tgviTVhMHorTxnSZuQ/amlPH1nPGezXD5bo=";
-  gatewayNpmDepsHash = "sha256-RCWKq/O4FztcR/Y68hNI63uJK3+r3AhFUNV6K/g4uGU=";
+  releaseTag = "v2026.12.17";
+  releaseVersion = "2026.12.17";
+  runtimePluginVersion = "2026.12.17";
+  rev = "db01929db97d6f868691ec17d4c3dd99125ca9da";
+  hash = "sha256-HEMhlf81qf1kRdKLrQV4xfETHe/QYNwO+yrNv7bXzbc=";
+  gatewayNpmDepsHash = "sha256-W0ECDds+PlHPftbGJMBp5nLDsQrNfmu8ug7tuGzMuP0=";
 }
