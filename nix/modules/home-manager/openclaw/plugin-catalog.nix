@@ -1,7 +1,6 @@
 {
   agentrinse = {
     tool = "agentrinse";
-    source = "github:openclaw/nix-openclaw-tools?dir=tools/agentrinse&rev=bfa3800fd48d583f0093922570375b5ca88fa882&narHash=sha256-AHVjucB23bdMSpK5KhktE+DoLWrB2sz6h/5EGRPFEXw=";
     description = "Inventory agent storage and review cleanup plans";
     linux = true;
   };

@@ -6,12 +6,12 @@
     "openclaw": "2026.12.16"
   },
   "overrides": {
-    "@hono/node-server": "2.1.11",
-    "@modelcontextprotocol/sdk": "1.32.2",
-    "minimatch": "11.0.10",
-    "tar": "8.1.2",
+    "@hono/node-server": "2.1.13",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "minimatch": "11.0.20",
+    "tar": "8.1.12",
     "undici@^8.0.0": "8.14.1",
-    "ws": "8.23.1",
+    "ws": "8.23.4",
     "zod": "4.6.7"
   }
 }

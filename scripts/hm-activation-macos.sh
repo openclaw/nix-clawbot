@@ -101,12 +101,17 @@ if command -v launchctl >/dev/null 2>&1; then
     exit 1
   fi
 
-  openclaw_bin=$(/usr/libexec/PlistBuddy -c "Print :ProgramArguments:0" "$plist")
-  if [ "$openclaw_bin" = "/bin/sh" ]; then
-    launcher_command=$(/usr/libexec/PlistBuddy -c "Print :ProgramArguments:2" "$plist")
-    openclaw_bin=${launcher_command#*exec }
-    openclaw_bin=${openclaw_bin%% gateway*}
-  fi
+  openclaw_bin=$(realpath "$HOME/.test-gateway")
+  /usr/bin/plutil -extract ProgramArguments json -o - "$plist" |
+    "$jq_bin" -e --arg bin "$openclaw_bin" '
+      [$bin, "gateway", "--port", "18999"] as $gateway |
+      "^/bin/wait4path /nix/store && exec (/bin/sh /nix/store/[a-z0-9]+-launchd-certificate-environment )?" as $launcher |
+      . == $gateway or (
+        length == 3 and .[:2] == ["/bin/sh", "-c"] and
+        (.[2] | sub($launcher; "")) == ($gateway | join(" "))
+      )
+    ' >/dev/null
+  test -x "$openclaw_bin"
   grep -q OPENCLAW_TEST_SECRET "$openclaw_bin"
   OPENCLAW_CONFIG_PATH="$config_path" \
     "$openclaw_bin" skills list --json > "$home_dir/skills.json"
