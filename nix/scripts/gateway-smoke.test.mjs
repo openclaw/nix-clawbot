@@ -6,7 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
-test("gateway smoke waits for a respawned child's shutdown before removing state", (t) => {
+function checkShutdown(t, stdio) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "gateway-shutdown-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   fs.mkdirSync(path.join(root, "bin"));
@@ -21,6 +21,7 @@ process.on("SIGTERM", () => {
   setTimeout(() => {
     fs.mkdirSync(process.env.OPENCLAW_STATE_DIR, { recursive: true });
     fs.writeFileSync(path.join(process.env.OPENCLAW_STATE_DIR, "shutdown"), "done");
+    fs.writeFileSync(path.join(process.env.OPENCLAW_GATEWAY, "stopped"), "done");
     process.exit(0);
   }, 200);
 });
@@ -33,7 +34,7 @@ import path from "node:path";
 import { fork } from "node:child_process";
 if (process.argv.includes("--version")) console.log("synthetic gateway");
 else if (process.argv.includes("run")) {
-  const child = fork(${JSON.stringify(childScript)}, [], { stdio: ["ignore", "inherit", "inherit", "ipc"] });
+  const child = fork(${JSON.stringify(childScript)}, [], { stdio: ${JSON.stringify(["ignore", stdio, stdio, "ipc"])} });
   child.once("message", () => fs.writeFileSync(path.join(process.env.OPENCLAW_STATE_DIR, "ready"), "ready"));
   process.on("SIGTERM", () => { child.kill("SIGTERM"); process.exit(0); });
 } else {
@@ -47,8 +48,15 @@ else if (process.argv.includes("run")) {
   });
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /openclaw gateway smoke: ok/);
+  assert.equal(fs.readFileSync(path.join(root, "stopped"), "utf8"), "done");
   assert.deepEqual(fs.readdirSync(path.join(root, "tmp")), [], "shutdown must not recreate deleted smoke state");
-});
+}
+
+for (const stdio of ["inherit", "ignore"]) {
+  test(`gateway smoke waits for a respawned child before removing state (stdio: ${stdio})`, (t) => {
+    checkShutdown(t, stdio);
+  });
+}
 
 for (const plugins of [{}, { loaded: ["another-plugin"] }]) {
   test(`gateway smoke waits for the configured plugin after early health: ${JSON.stringify(plugins)}`, (t) => {
