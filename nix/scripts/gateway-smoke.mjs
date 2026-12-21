@@ -45,19 +45,28 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function stopProcess(child) {
-  if (child.stdout.closed && child.stderr.closed) {
-    return;
+function signalGroup(child, signal) {
+  try {
+    return process.kill(-child.pid, signal);
+  } catch (error) {
+    if (error.code === "ESRCH") return false;
+    // Darwin denies signal 0 while the last group member awaits reaping.
+    // Poll through that window, but still surface a denied shutdown signal.
+    if (process.platform === "darwin" && signal === 0 && error.code === "EPERM") return true;
+    throw error;
   }
-  // Respawned gateways can keep these streams open after the launcher exits.
-  const closed = once(child, "close");
+}
+
+async function stopProcess(child, closed) {
+  // A respawned gateway can close its pipes while it is still writing state.
   child.kill("SIGTERM");
-  const stopped = await Promise.race([
-    closed.then(() => true),
-    sleep(3000).then(() => false),
-  ]);
-  if (!stopped) {
-    child.kill("SIGKILL");
+  const deadline = Date.now() + 3000;
+  while (signalGroup(child, 0)) {
+    if (Date.now() >= deadline) {
+      signalGroup(child, "SIGKILL");
+      break;
+    }
+    await sleep(25);
   }
   await closed;
 }
@@ -94,6 +103,7 @@ function isolatedEnv() {
 
 const env = isolatedEnv();
 let gateway = null;
+let gatewayClosed;
 let gatewayHealthy = false;
 
 try {
@@ -152,10 +162,19 @@ try {
     {
       cwd: tmpDir,
       env,
+      detached: true,
       stdio: ["ignore", "pipe", "pipe"],
     },
   );
 
+  gatewayClosed = new Promise(resolve => gateway.once("close", resolve));
+  await once(gateway, "spawn");
+  for (const signal of ["SIGINT", "SIGTERM"]) {
+    process.once(signal, () => {
+      signalGroup(gateway, "SIGKILL");
+      process.kill(process.pid, signal);
+    });
+  }
   gateway.stdout.on("data", (chunk) => appendLog("stdout", chunk));
   gateway.stderr.on("data", (chunk) => appendLog("stderr", chunk));
 
@@ -234,8 +253,8 @@ try {
   }
   process.exitCode = 1;
 } finally {
-  if (gateway) {
-    await stopProcess(gateway);
+  if (gateway?.pid) {
+    await stopProcess(gateway, gatewayClosed);
   }
-  fs.rmSync(tmpDir, { recursive: true, force: true });
+  fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 3 });
 }

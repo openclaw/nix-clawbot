@@ -13,7 +13,7 @@ import { lockJobs, materializeRows } from "./runtime-plugin-locks/workers.mjs";
 async function fixture(t, jobs = 4) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "lock-workers-"));
   const sockets = new Set(), started = new Set(), probes = [];
-  const barriers = [], failures = [];
+  const barriers = [];
   let probeReady;
   const ready = new Promise(resolve => { probeReady = resolve; });
   const server = net.createServer((socket) => {
@@ -22,16 +22,12 @@ async function fixture(t, jobs = 4) {
     createInterface({ input: socket }).once("line", (line) => {
       const message = JSON.parse(line);
       if (message.probe) {
-        // Cancellation must not race the probe reading its readiness reply.
-        socket.once("end", () => {
-          probes.push(message);
-          probeReady(message.probe);
-          failures.splice(0).forEach(peer => peer.end("ready\n"));
-        });
+        // The orphan can kill its worker as soon as it reads our reply.
+        probes.push(message);
+        socket.once("end", () => probeReady(message.probe));
         socket.end("ready\n");
       } else if (message.fail) {
-        if (probes.length) socket.end("ready\n");
-        else failures.push(socket);
+        ready.then(() => socket.end("ready\n"));
       } else {
         started.add(message.started);
         barriers.push(socket);
