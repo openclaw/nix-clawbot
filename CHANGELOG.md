@@ -6,6 +6,7 @@ Older repository history is available in git.
 
 ## Unreleased
 
+- Refresh Nixpkgs, Home Manager and bundled tools. Update private Node to 24.24.0, pnpm to 11.29.1 and 12.30.1, and the plugin compatibility checker to semver 7.8.6. Refresh gateway dependency overrides without changing the OpenClaw release.
 - Add an optional AgentRinse storage audit CLI and skill. Home Manager can now install skills supplied by a plugin package into each enabled instance.
 
 - 2026-12-16: Replace release-specific bundle fingerprints with upstream Nix support in OpenClaw 2026.12.13. Only the Git blame deadline still needs a runtime patch. Source overrides must also provide upstream Nix plugin ownership and Control UI hardlink support.

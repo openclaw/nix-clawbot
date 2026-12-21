@@ -5,12 +5,12 @@
   nodejs_24,
   makeWrapper,
 }:
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "node-semver";
-  version = "7.8.5";
+  version = "7.8.6";
   src = fetchurl {
-    url = "https://registry.npmjs.org/semver/-/semver-7.8.5.tgz";
-    hash = "sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==";
+    url = "https://registry.npmjs.org/semver/-/semver-${finalAttrs.version}.tgz";
+    hash = "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==";
   };
   nativeBuildInputs = [ makeWrapper ];
   dontBuild = true;
@@ -22,4 +22,4 @@ stdenvNoCC.mkDerivation {
     license = lib.licenses.isc;
     mainProgram = "node-semver";
   };
-}
+})

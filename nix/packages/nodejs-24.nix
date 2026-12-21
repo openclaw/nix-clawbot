@@ -10,7 +10,7 @@
 }:
 
 # Keep the fallback private until the consumer's Nixpkgs has the required patch.
-if lib.versionAtLeast nodejs_24.version "24.22.1" then
+if lib.versionAtLeast nodejs_24.version "24.24.0" then
   nodejs_24
 else
   let
@@ -18,11 +18,11 @@ else
       {
         aarch64-darwin = {
           archive = "darwin-arm64";
-          hash = "654ba79de6155647e22321932b45f2a1ccb705976cc337c9b8e278beb085a628";
+          hash = "b44dda7ea8b483f634fc68905757ce3f75f20a52467d748a12dfc364eb605960";
         };
         x86_64-linux = {
           archive = "linux-x64";
-          hash = "6c172a9ab6718f7b801fb5a7bd486af2ee5e32758086a04b84fcce2aa77095e6";
+          hash = "e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17";
         };
       }
       .${stdenvNoCC.hostPlatform.system}
@@ -30,7 +30,7 @@ else
   in
   stdenvNoCC.mkDerivation (finalAttrs: {
     pname = "nodejs";
-    version = "24.22.1";
+    version = "24.24.0";
     src = fetchurl {
       url = "https://nodejs.org/dist/v${finalAttrs.version}/node-v${finalAttrs.version}-${platform.archive}.tar.xz";
       sha256 = platform.hash;

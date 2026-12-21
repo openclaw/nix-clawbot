@@ -57,13 +57,13 @@ let
 
   bundledPluginSources =
     let
-      openclawToolsRev = "e1a2eb893d93f582f3e33589c5075171a5f2c3b2";
-      openclawToolsNarHash = "sha256-G2A3S2el2DtXNZl+a/aVkLt4oJof51fslCUeqCaF5z0=";
+      openclawToolsRev = "bfa3800fd48d583f0093922570375b5ca88fa882";
+      openclawToolsNarHash = "sha256-AHVjucB23bdMSpK5KhktE+DoLWrB2sz6h/5EGRPFEXw=";
       openclawTools =
         tool:
         "github:openclaw/nix-openclaw-tools?dir=tools/${tool}&rev=${openclawToolsRev}&narHash=${openclawToolsNarHash}";
     in
-    lib.mapAttrs (_name: plugin: plugin.source or (openclawTools plugin.tool)) pluginCatalog;
+    lib.mapAttrs (_name: plugin: openclawTools plugin.tool) pluginCatalog;
 
   bundledPlugins = lib.filter (p: p != null) (
     lib.mapAttrsToList (

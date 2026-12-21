@@ -33,7 +33,7 @@ This repo ships a working Nix package for OpenClaw users, not just a pin mirror.
 
 ## Build Contract
 
-- OpenClaw uses the private `openclawPackages.nodejs_24` runtime (also `.#nodejs_24` for CI/updaters). It requires Node 24.22.1 or newer in the Node 24 line; consumer Node attributes remain unchanged. Until Nixpkgs catches up, the package uses checksum-pinned official Node 24.22.1 archives, patches the Linux loader and npm interpreter paths for Nix, and retains the headers needed for offline native builds.
+- OpenClaw uses the private `openclawPackages.nodejs_24` runtime (also `.#nodejs_24` for CI/updaters). It requires Node 24.22.1 or newer in the Node 24 line. When Nixpkgs predates 24.24.0, the package uses checksum-pinned official Node 24.24.0 archives, patches the Linux loader and npm interpreter paths for Nix, and retains the headers needed for offline native builds. Consumer Node attributes remain unchanged.
 
 - Supply the private Node runtime through the OpenClaw package/check scope, not a Nixpkgs-wide override. Unrelated FFmpeg, GTK, and documentation dependencies must retain their upstream derivations so binary caches remain usable.
 - The gateway package must include Control UI assets.
