@@ -148,7 +148,7 @@ test("the shipped wrapper excludes MCP SDK versions with unsafe redirects", () =
 
 const securityFloors = {
   undici: [8, 12, 2], zod: [4, 6, 6], tar: [8, 1, 2], parse5: [8, 1, 1],
-  minimatch: [11, 0, 10], ws: [8, 23, 1], "@hono/node-server": [2, 1, 11],
+  minimatch: [11, 0, 10], ws: [8, 23, 1], "@hono/node-server": [2, 1, 11], domutils: [4, 1, 0],
 };
 
 function assertPatchedRuntime(manifest, lock) {
@@ -192,7 +192,12 @@ function assertPatchedRuntime(manifest, lock) {
   }
   for (const [name, floor] of Object.entries(securityFloors)) {
     const override = name === "undici" ? "undici@^8.0.0" : name;
-    assert.ok(atLeast(manifest.overrides?.[override], floor), `${name} override must retain its security floor`);
+    if (name === "domutils") {
+      // Upgrade LinkeDOM's parser as a unit instead of mixing incompatible DOM packages.
+      assert.ok(atLeast(manifest.overrides?.linkedom?.htmlparser2, [12, 0, 0]), "LinkeDOM must use the patched parser stack");
+    } else {
+      assert.ok(atLeast(manifest.overrides?.[override], floor), `${name} override must retain its security floor`);
+    }
     const installed = Object.entries(retained).filter(([key]) => key.endsWith(`node_modules/${name}`));
     if (name !== "tar" || legacyArchive) assert.ok(installed.length > 0, `${name} must be present`);
     for (const [key, pkg] of installed) assert.ok(atLeast(pkg.version, floor), `${key}@${pkg.version}`);
@@ -212,6 +217,12 @@ const shippedLock = JSON.parse(fs.readFileSync(new URL("package-lock.json", wrap
 
 test("the gateway runtime retains patched dependency versions", () => {
   assertPatchedRuntime(shippedManifest, shippedLock);
+});
+
+test("a patched root domutils cannot mask LinkeDOM's private copy", () => {
+  const lock = structuredClone(shippedLock);
+  lock.packages["node_modules/linkedom/node_modules/domutils"] = { version: "3.2.2" };
+  assert.throws(() => assertPatchedRuntime(shippedManifest, lock), /domutils@3\.2\.2/);
 });
 
 function securityFixture({ legacy = false, nested = false } = {}) {

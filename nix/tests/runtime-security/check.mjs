@@ -4,6 +4,11 @@ import { once } from "node:events";
 import path from "node:path";
 
 const require = createRequire(path.join(process.env.OPENCLAW_PACKAGE_ROOT, "package.json"));
+const { parseHTML } = require("linkedom");
+const { document } = parseHTML('<html><body><main><p id="item">One &amp; two 🦞</p></main></body></html>');
+assert.equal(document.querySelector("main > p#item").textContent, "One & two 🦞");
+console.log("openclaw LinkeDOM parsing and selectors: ok");
+
 const { minimatch, escape } = require("minimatch");
 for (const options of [{ magicalBraces: true }, { magicalBraces: true, windowsPathsNoEscape: true }]) {
   for (const literal of ["!secret.txt", "#notes.md", "report{draft,final}.txt"]) {
