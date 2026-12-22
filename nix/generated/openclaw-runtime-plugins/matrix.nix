@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.4.10";
   expectedIntegrity = "";
   packageName = "@openclaw/matrix";
-  version = "2026.12.17";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/matrix/-/matrix-2026.12.17.tgz";
-  npmIntegrity = "sha512-GFIz5S6JRuxuxYcEi1alroHGo7BJWlBlU+xQFKOzhBlh2UAK6syYRO01OKFomtGdynfD8RNoovkRkQkVkP13Ag==";
-  npmShasum = "40211428ffd9be3d6ca78e7a79751de4583fb30e";
-  nixHash = "sha256-uh7vTl9h+KoQllqb08++EwWmpl/EUtxLyOlyIgput8g=";
+  version = "2026.12.18";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/matrix/-/matrix-2026.12.18.tgz";
+  npmIntegrity = "sha512-bV0nx/JRgBYU/KA6hmblc0C2z4tTQ59LDF6ugH1sKwuJ3RodgF06HVQfVRGy2UIBBAKIGzblk39CzhxGA8z31Q==";
+  npmShasum = "a6274df9876a3eec54f3c89b7f87ce572c8daf90";
+  nixHash = "sha256-L8dtpp5g8FV256tTDMmG/MzCkpq1SIgWOpEDYH8POok=";
   dependencyMode = "bundled";
   manifestId = "matrix";
-  openclawCompat = ">=2026.12.17";
-  peerOpenClaw = ">=2026.12.17";
+  openclawCompat = ">=2026.12.18";
+  peerOpenClaw = ">=2026.12.18";
   runtimeExtensions = [
     "./dist/index.js"
   ];
@@ -37,7 +37,7 @@
     fake-indexeddb = "6.2.8";
     markdown-it = "15.0.3";
     matrix-js-sdk = "44.0.0";
-    music-metadata = "12.3.2";
+    music-metadata = "12.8.5";
     typebox = "1.4.5";
     zod = "4.6.7";
   };
@@ -69,8 +69,6 @@
     "node_modules/@openclaw/fs-safe-linux-x64-musl"
     "node_modules/@openclaw/fs-safe-win32-arm64-msvc"
     "node_modules/@openclaw/fs-safe-win32-x64-msvc"
-    "node_modules/@tokenizer/inflate"
-    "node_modules/@tokenizer/inflate/node_modules/strtok3"
     "node_modules/@tokenizer/token"
     "node_modules/@types/events"
     "node_modules/agent-base"
@@ -84,8 +82,6 @@
     "node_modules/entities"
     "node_modules/events"
     "node_modules/fake-indexeddb"
-    "node_modules/file-type"
-    "node_modules/file-type/node_modules/strtok3"
     "node_modules/https-proxy-agent"
     "node_modules/ieee754"
     "node_modules/immediate"
@@ -116,9 +112,9 @@
     "node_modules/string_decoder"
     "node_modules/strtok3"
     "node_modules/token-types"
+    "node_modules/token-types/node_modules/@borewit/text-codec"
     "node_modules/typebox"
     "node_modules/uc.micro"
-    "node_modules/uint8array-extras"
     "node_modules/unhomoglyph"
     "node_modules/util-deprecate"
     "node_modules/win-guid"

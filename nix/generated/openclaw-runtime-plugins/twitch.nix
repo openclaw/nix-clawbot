@@ -13,26 +13,26 @@
   minHostVersion = ">=2026.4.10";
   expectedIntegrity = "";
   packageName = "@openclaw/twitch";
-  version = "2026.12.17";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/twitch/-/twitch-2026.12.17.tgz";
-  npmIntegrity = "sha512-QoH+pq5FL/NA4dqL+FYe/zIqcpGNB5q05cG0wfBvW5UmNAFuUARwRpiUnbQbdoNtVtWWxBmd7svApTo67nx9YQ==";
-  npmShasum = "df64b766f071852111c3717b4ea0693153a32254";
-  nixHash = "sha256-kC4RBi//lDCIRNKjk/dRt/LmIW6QmvcC05xqkmEyiCU=";
+  version = "2026.12.18";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/twitch/-/twitch-2026.12.18.tgz";
+  npmIntegrity = "sha512-uyQcQYQPrAwNP6k10byELW8KPUVqd1bW5CbCqED8TNx9pWHIhZ02Xhza/o6OKhPy47g9yXxTS2KW/qmjTsi24A==";
+  npmShasum = "2a161a023ffb35e66b4813ddac61700d636acfef";
+  nixHash = "sha256-yPQNEPLEnaLAFMwHJyINetbWm38NwkuCy/0s0bSsQlQ=";
   dependencyMode = "package-lock";
-  npmDepsHash = "sha256-/AsRQEWu7Jmkt29foo1htX7yhJ8sGtrgbbj8asMUUfs=";
+  npmDepsHash = "sha256-rHE34i820GZ0dkGRu9qfUdRCEvk1PmKuKWRFF2zU164=";
   npmPackageLockFile = "twitch.package-lock.json";
-  npmPackageLockSha256 = "e9e3d0bad6497761e82c9d4993d4a7f7c1f4fc2c6c57bd8742a8410117bfca43";
+  npmPackageLockSha256 = "eb17283f9b62416bd86f1d7281a9ec0c3ed1447c4ca252efa7963584bb01b671";
   npmPackageLockEvidence = {
-    assetName = "openclaw-2026.12.17-dependency-evidence.zip";
-    assetUrl = "https://github.com/openclaw/openclaw/releases/download/v2026.12.17/openclaw-2026.12.17-dependency-evidence.zip";
-    assetNixHash = "sha256-8LNjnsQ8W0FXkjR5REUvE5rPWsTC+57YQcNJx877jUU=";
+    assetName = "openclaw-2026.12.18-dependency-evidence.zip";
+    assetUrl = "https://github.com/openclaw/openclaw/releases/download/v2026.12.18/openclaw-2026.12.18-dependency-evidence.zip";
+    assetNixHash = "sha256-bSNxrnb4514B20SoKoxEpD8Yk7fETLwCOUsTvS+Cjuw=";
     source = "release";
-    sourceSha = "db01929db97d6f868691ec17d4c3dd99125ca9da";
-    generatedAt = "2026-12-21T06:54:46.166Z";
+    sourceSha = "1cb84450d50ab14ed2bc8cdb3833eebf3a4d0da9";
+    generatedAt = "2026-12-22T13:42:43.316Z";
   };
   manifestId = "twitch";
-  openclawCompat = ">=2026.12.17";
-  peerOpenClaw = ">=2026.12.17";
+  openclawCompat = ">=2026.12.18";
+  peerOpenClaw = ">=2026.12.18";
   runtimeExtensions = [
     "./dist/index.js"
   ];

@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.9.4";
   expectedIntegrity = "";
   packageName = "@openclaw/radius-provider";
-  version = "2026.12.17";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/radius-provider/-/radius-provider-2026.12.17.tgz";
-  npmIntegrity = "sha512-McC6Gt3QfgOMR4X9A0HCjDSqLhqPZNE2CMz/8vI7ibMnisgpWA/vcJ9hydy/TeFK2oMmXji6UPZdVGoeQA9BaQ==";
-  npmShasum = "4f38b735dfa9600dd1c6fe34b3bf3b5e9eb25c74";
-  nixHash = "sha256-v/jqIZGgb9u8c0h3S/0xu5TSUejYlEswoVOfLZAiQ+A=";
+  version = "2026.12.18";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/radius-provider/-/radius-provider-2026.12.18.tgz";
+  npmIntegrity = "sha512-gHon9hp3miwcoCi5wLVA/46KOLBC3oJMkiTiP6EMeJRoKm2YcprX6ZB7zPzCYrz0ofmJdmfKPpTWJLJEDtNmtw==";
+  npmShasum = "26962675dd9f42ad74b08b5cf15edd63909ff76d";
+  nixHash = "sha256-++8RMjX0qY/+uf3KkahEkTR/lo3nWXyRTVpb4RlFxMk=";
   dependencyMode = "none";
   manifestId = "radius";
-  openclawCompat = ">=2026.12.17";
-  peerOpenClaw = ">=2026.12.17";
+  openclawCompat = ">=2026.12.18";
+  peerOpenClaw = ">=2026.12.18";
   runtimeExtensions = [
     "./dist/index.js"
   ];
