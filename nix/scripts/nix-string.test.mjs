@@ -39,3 +39,20 @@ test("schema descriptions, enum values and option names remain literal Nix data"
 test("NUL is rejected rather than emitting a lossy Nix literal", () => {
   assert.throws(() => nixString("before\0after"), /NUL/);
 });
+
+for (const heading of ["Minimal config (single instance)", "Sensible defaults config"]) {
+  test(`README: ${heading} evaluates with file-backed gateway auth and Telegram sender IDs`, () => {
+    const readme = fs.readFileSync(new URL("../../README.md", import.meta.url), "utf8");
+    const section = readme.split(`### ${heading}\n`)[1]?.split("\n### ")[0];
+    const example = section?.match(/```nix\n([\s\S]*?)\n```/)?.[1];
+    assert.ok(example, `missing Nix example under ${heading}`);
+    const config = evaluate(`((${example}) { config.home.homeDirectory = "/home/test"; pkgs.openclaw = null; }).programs.openclaw.config`);
+    const token = config.gateway.auth.token;
+    assert.equal(token.source, "file");
+    assert.equal(config.secrets.providers[token.provider].path, "/home/test/.secrets/openclaw-gateway");
+    const telegram = config.channels.telegram;
+    for (const id of [...telegram.allowFrom, ...(telegram.groupAllowFrom ?? [])]) {
+      assert.match(String(id), /^[1-9]\d*$/);
+    }
+  });
+}

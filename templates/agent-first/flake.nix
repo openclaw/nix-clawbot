@@ -47,6 +47,7 @@
 
               # Schema-typed OpenClaw config (from upstream)
               config = {
+                # For native local macOS app access, use the README's shared env reference instead.
                 secrets.providers.gateway = {
                   source = "file";
                   mode = "singleValue";
