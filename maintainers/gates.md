@@ -5,7 +5,7 @@ Use targeted checks while debugging, then run the full relevant gate before hand
 ## Required Checks
 
 - `scripts/check-flake-lock-owners.sh`
-- `nix fmt -- --ci`
+- From the repository root, run `nix fmt -- --tree-root "$PWD" --ci .`. An unpacked source archive lacks Git metadata, so treefmt can otherwise select the Nix store as its root.
 - JavaScript contracts on the pinned Node 24 runtime: `node --test scripts/*.test.mjs maintainers/scripts/*.test.mjs nix/scripts/*.test.mjs nix/scripts/*.test.js`
 - The package-content gate exercises the installed archive backend (legacy tar or the gateway's fs-safe facade): PAX handling, link/path limits and gzip round trips. It resolves Hono from its MCP Node transport owner to check static-file boundaries and raw backslash rejection, and checks literal minimatch escaping and bounded WebSocket automatic pong responses.
 - Private pnpm runtime check (`checks.<system>.pnpm-runtime`, included in `package-artifacts`): offline local-tarball install, package execution, and frozen-lockfile rejection for both supported private pnpm majors
