@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.9.8";
   expectedIntegrity = "";
   packageName = "@openclaw/irc";
-  version = "2026.12.17";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/irc/-/irc-2026.12.17.tgz";
-  npmIntegrity = "sha512-2OTxoMiirPDfWl12PsX4gNG3s+Sc3UVQUs5Rp1xmfB6CdAfKgNbXhCK192YIm3buHuDMm+VGBU4PpqangHi69g==";
-  npmShasum = "e03257d42b9e96cc8321574d23e01a5f243c758e";
-  nixHash = "sha256-drwpyKmg/Vx4tSilmNXUy4MYSQIOsg71ecuwuzX49Eg=";
+  version = "2026.12.18";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/irc/-/irc-2026.12.18.tgz";
+  npmIntegrity = "sha512-3QWyv3Z6K8W7UmgBgFibvsQvV46XDyfcXczlLIPQEaUfOy/B4WVgHIokN6sQuisI1JDDMAdp1gZKwii8eRLo8w==";
+  npmShasum = "e0bac4ccc9e3efdd69d563879b289c3751106ccb";
+  nixHash = "sha256-fXXg+lzuYRR7/JRYSjMtetUmPK6/nlz2teRA0GMZVsw=";
   dependencyMode = "bundled";
   manifestId = "irc";
-  openclawCompat = ">=2026.12.17";
-  peerOpenClaw = ">=2026.12.17";
+  openclawCompat = ">=2026.12.18";
+  peerOpenClaw = ">=2026.12.18";
   runtimeExtensions = [
     "./dist/index.js"
   ];

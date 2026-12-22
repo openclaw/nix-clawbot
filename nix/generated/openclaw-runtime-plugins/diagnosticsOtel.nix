@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.4.25";
   expectedIntegrity = "";
   packageName = "@openclaw/diagnostics-otel";
-  version = "2026.12.17";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/diagnostics-otel/-/diagnostics-otel-2026.12.17.tgz";
-  npmIntegrity = "sha512-oEDKElo7KOXEKRk3Q80SiNbGVWGzDEbZ1mRiuJaIGT4glmbF4ZqJYc20Ir3V/QkMNd7EBfWGXDlcNmnqOLVyPw==";
-  npmShasum = "e37e802e842b393fb5ac76b22f0e8c0316d6350d";
-  nixHash = "sha256-vXoPDxTdtaD1tYrLM0TUd0pkiHv/uxMKxdQuNw9xTbM=";
+  version = "2026.12.18";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/diagnostics-otel/-/diagnostics-otel-2026.12.18.tgz";
+  npmIntegrity = "sha512-UrZ2IH3HdjXq9yDaZJqb2kQFotzxTnHaJrMPOoyUo7p5wxeaXib+LvQYk52JZxX44QUvKLnmDZiWiElUO63FEw==";
+  npmShasum = "78291319dcb553043e4d0201daa1314f1f3ab350";
+  nixHash = "sha256-WS3N3OfllFNZ8E3G7YeZEx6T8pLOJqnZNOeyuLlM3wo=";
   dependencyMode = "bundled";
   manifestId = "diagnostics-otel";
-  openclawCompat = ">=2026.12.17";
-  peerOpenClaw = ">=2026.12.17";
+  openclawCompat = ">=2026.12.18";
+  peerOpenClaw = ">=2026.12.18";
   runtimeExtensions = [
     "./dist/index.js"
   ];
@@ -41,7 +41,7 @@
     "@opentelemetry/resources" = "2.12.0";
     "@opentelemetry/sdk-logs" = "0.223.0";
     "@opentelemetry/sdk-metrics" = "2.12.0";
-    "@opentelemetry/sdk-trace-base" = "2.12.0";
+    "@opentelemetry/sdk-trace" = "2.12.0";
     "@opentelemetry/semantic-conventions" = "1.44.0";
   };
   optionalDependencies = { };
@@ -58,7 +58,7 @@
     "@opentelemetry/resources"
     "@opentelemetry/sdk-logs"
     "@opentelemetry/sdk-metrics"
-    "@opentelemetry/sdk-trace-base"
+    "@opentelemetry/sdk-trace"
     "@opentelemetry/semantic-conventions"
   ];
   bundledPackageRoots = [
@@ -69,23 +69,19 @@
     "node_modules/@opentelemetry/exporter-logs-otlp-proto"
     "node_modules/@opentelemetry/exporter-logs-otlp-proto/node_modules/@opentelemetry/otlp-exporter-base"
     "node_modules/@opentelemetry/exporter-logs-otlp-proto/node_modules/@opentelemetry/otlp-transformer"
-    "node_modules/@opentelemetry/exporter-logs-otlp-proto/node_modules/@opentelemetry/sdk-trace"
     "node_modules/@opentelemetry/exporter-metrics-otlp-proto"
     "node_modules/@opentelemetry/exporter-metrics-otlp-proto/node_modules/@opentelemetry/exporter-metrics-otlp-http"
     "node_modules/@opentelemetry/exporter-metrics-otlp-proto/node_modules/@opentelemetry/otlp-exporter-base"
     "node_modules/@opentelemetry/exporter-metrics-otlp-proto/node_modules/@opentelemetry/otlp-transformer"
-    "node_modules/@opentelemetry/exporter-metrics-otlp-proto/node_modules/@opentelemetry/sdk-trace"
     "node_modules/@opentelemetry/exporter-trace-otlp-proto"
     "node_modules/@opentelemetry/exporter-trace-otlp-proto/node_modules/@opentelemetry/otlp-exporter-base"
     "node_modules/@opentelemetry/exporter-trace-otlp-proto/node_modules/@opentelemetry/otlp-transformer"
-    "node_modules/@opentelemetry/exporter-trace-otlp-proto/node_modules/@opentelemetry/sdk-trace"
     "node_modules/@opentelemetry/propagator-b3"
     "node_modules/@opentelemetry/propagator-jaeger"
     "node_modules/@opentelemetry/resources"
     "node_modules/@opentelemetry/sdk-logs"
     "node_modules/@opentelemetry/sdk-metrics"
-    "node_modules/@opentelemetry/sdk-trace-base"
-    "node_modules/@opentelemetry/sdk-trace-base/node_modules/@opentelemetry/sdk-trace"
+    "node_modules/@opentelemetry/sdk-trace"
     "node_modules/@opentelemetry/semantic-conventions"
   ];
 }

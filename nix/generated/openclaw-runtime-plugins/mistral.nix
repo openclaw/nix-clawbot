@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.7.2";
   expectedIntegrity = "";
   packageName = "@openclaw/mistral-provider";
-  version = "2026.12.17";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/mistral-provider/-/mistral-provider-2026.12.17.tgz";
-  npmIntegrity = "sha512-/8Mas4Jelfj2aLk5Qjx1ykdtvhQMZfZtBuSdqC2Nxq+BjkIiLgmTPiL7K4Fhsgu1aNil9702rlTsnaWjiUdAAQ==";
-  npmShasum = "89c965fcbb87af8fccb005b012687656c7f8269e";
-  nixHash = "sha256-uhJKTbiAMsILgEvtiKVHgBmV7QkQJQ+1+En00NBj6v0=";
+  version = "2026.12.18";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/mistral-provider/-/mistral-provider-2026.12.18.tgz";
+  npmIntegrity = "sha512-8JabJf2yDkmqul24pzTeRF/EA+jZJMF2pDmUJGQYugO4T993nLR7/YwKcO0BtNO2wys2q49ZjCGb7C2nGIovgg==";
+  npmShasum = "d4d0de3bed537a402810190ffcfd2ef9c5c22a57";
+  nixHash = "sha256-N4iR8LDekzgo6wKrkoKj/2HadI582sbMB15a3F3/T4s=";
   dependencyMode = "none";
   manifestId = "mistral";
-  openclawCompat = ">=2026.12.17";
-  peerOpenClaw = ">=2026.12.17";
+  openclawCompat = ">=2026.12.18";
+  peerOpenClaw = ">=2026.12.18";
   runtimeExtensions = [
     "./dist/index.js"
   ];

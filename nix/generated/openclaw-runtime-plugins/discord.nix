@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.5.26";
   expectedIntegrity = "";
   packageName = "@openclaw/discord";
-  version = "2026.12.17";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/discord/-/discord-2026.12.17.tgz";
-  npmIntegrity = "sha512-J2xrkE80QfXWlM0tYBG/nP0/QdSGdAjtQTdfiIXFVe5ZfFEKYsFDtzFhEUdWjL0LwfGpUjDjRM3tQoHwgV76XA==";
-  npmShasum = "95d3e0ed673f4c5eb35cf24278344e183338184f";
-  nixHash = "sha256-8o3h4DfzILIlSsJT89Ek91JRqulVFXv3uSy8ERssoD8=";
+  version = "2026.12.18";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/discord/-/discord-2026.12.18.tgz";
+  npmIntegrity = "sha512-OIi5N/nmgSkCclB4lowck4HSHWuZfceFyJR4UrU7thJjr2TifBLckR0tnbKVxJ8PQKdf8t0s/TPE3oR/563cTw==";
+  npmShasum = "359666c21be2ccfc8cd2e53c64b730d515c82630";
+  nixHash = "sha256-yj6hIEohdyoj1qFyWsjWQ/dhynHkRDd3SbykkGAGI20=";
   dependencyMode = "bundled";
   manifestId = "discord";
-  openclawCompat = ">=2026.12.17";
-  peerOpenClaw = ">=2026.12.17";
+  openclawCompat = ">=2026.12.18";
+  peerOpenClaw = ">=2026.12.18";
   runtimeExtensions = [
     "./dist/index.js"
   ];
@@ -35,9 +35,8 @@
     ];
   };
   dependencies = {
-    "@discord/embedded-app-sdk" = "2.5.0";
     "@discordjs/voice" = "0.19.2";
-    discord-api-types = "0.38.60";
+    discord-api-types = "0.38.62";
     libopus-wasm = "0.5.1";
     mdast-util-from-markdown = "2.1.0";
     typebox = "1.4.5";
@@ -47,7 +46,6 @@
   };
   optionalDependencies = { };
   bundleDependencies = [
-    "@discord/embedded-app-sdk"
     "@discordjs/voice"
     "discord-api-types"
     "libopus-wasm"
@@ -58,8 +56,6 @@
     "zod"
   ];
   bundledPackageRoots = [
-    "node_modules/@discord/embedded-app-sdk"
-    "node_modules/@discord/embedded-app-sdk/node_modules/zod"
     "node_modules/@discordjs/voice"
     "node_modules/@napi-rs/wasm-runtime"
     "node_modules/@snazzah/davey"
@@ -79,25 +75,18 @@
     "node_modules/@snazzah/davey-win32-x64-msvc"
     "node_modules/@tybys/wasm-util"
     "node_modules/@types/debug"
-    "node_modules/@types/lodash"
-    "node_modules/@types/lodash.transform"
     "node_modules/@types/mdast"
     "node_modules/@types/ms"
     "node_modules/@types/node"
     "node_modules/@types/unist"
-    "node_modules/@types/uuid"
     "node_modules/@types/ws"
-    "node_modules/big-integer"
     "node_modules/character-entities"
     "node_modules/debug"
-    "node_modules/decimal.js-light"
     "node_modules/decode-named-character-reference"
     "node_modules/dequal"
     "node_modules/devlop"
     "node_modules/discord-api-types"
-    "node_modules/eventemitter3"
     "node_modules/libopus-wasm"
-    "node_modules/lodash.transform"
     "node_modules/mdast-util-from-markdown"
     "node_modules/mdast-util-to-string"
     "node_modules/micromark"
@@ -129,7 +118,6 @@
     "node_modules/undici"
     "node_modules/undici-types"
     "node_modules/unist-util-stringify-position"
-    "node_modules/uuid"
     "node_modules/ws"
     "node_modules/zod"
   ];
