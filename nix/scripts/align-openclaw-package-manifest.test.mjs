@@ -85,6 +85,18 @@ test("a mismatch on a package the wrapper does not override fails", (t) => {
   assert.match(result.stderr, /zod: OpenClaw pins 4\.6\.7, but 4\.6\.8 is installed and the wrapper does not override it/);
 });
 
+test("a child-only override cannot authorize a change to its parent's pin", (t) => {
+  const { run, manifest } = fixture(t, {
+    overrides: { linkedom: { htmlparser2: "12.0.0" } },
+    openclaw: { dependencies: { linkedom: "0.18.15" } },
+    hoisted: { linkedom: "0.18.16" },
+  });
+  const result = run();
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /linkedom: .*wrapper does not override it/);
+  assert.equal(manifest().dependencies.linkedom, "0.18.15");
+});
+
 test("a dependency the Nix package removes is dropped from the manifest", (t) => {
   const { run, manifest } = fixture(t, {
     overrides: { ws: "8.23.1" },

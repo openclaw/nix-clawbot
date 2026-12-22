@@ -55,7 +55,9 @@ function resolveInstalledManifest(packageRoot, name) {
 
 function alignManifest({ wrapperManifestPath, packageRoot, removed }) {
   const wrapper = JSON.parse(fs.readFileSync(wrapperManifestPath, "utf8"));
-  const overridden = new Set(Object.keys(wrapper.overrides ?? {}).map(overridePackageName));
+  const overridden = new Set(Object.entries(wrapper.overrides ?? {})
+    .filter(([, value]) => typeof value === "string" || typeof value?.["."] === "string")
+    .map(([key]) => overridePackageName(key)));
   const manifestPath = path.join(packageRoot, "package.json");
   const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
 
