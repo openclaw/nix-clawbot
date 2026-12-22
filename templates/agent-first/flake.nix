@@ -47,11 +47,19 @@
 
               # Schema-typed OpenClaw config (from upstream)
               config = {
+                # For native local macOS app access, use the README's shared env reference instead.
+                secrets.providers.gateway = {
+                  source = "file";
+                  mode = "singleValue";
+                  # REPLACE: absolute path to a private, regular token file outside the flake
+                  path = "<gatewayTokenPath>";
+                };
                 gateway = {
                   mode = "local";
-                  auth = {
-                    # REPLACE: long random token for gateway auth
-                    token = "<gatewayToken>";
+                  auth.token = {
+                    source = "file";
+                    provider = "gateway";
+                    id = "value";
                   };
                 };
 

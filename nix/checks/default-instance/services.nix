@@ -238,6 +238,33 @@ let
           "ok"
       );
 
+  # Evaluate only the template's auth settings, leaving host placeholders alone.
+  template = (import ../../../templates/agent-first/flake.nix).outputs {
+    self = template;
+    nixpkgs = null;
+    nix-openclaw = null;
+    home-manager.lib.homeManagerConfiguration =
+      { modules, ... }: (lib.last modules).programs.openclaw.config;
+  };
+  templateConfig = template.homeConfigurations."<user>";
+  templateEval = moduleEval {
+    config = { inherit (templateConfig) gateway secrets; };
+  };
+  templateAuthCheck =
+    let
+      rendered = generatedConfig templateEval ".openclaw/openclaw.json";
+      token = rendered.gateway.auth.token;
+    in
+    assert requireNoAssertionFailures "agent-first" templateEval == "ok";
+    assert token.source == "file" && token.id == "value";
+    assert
+      rendered.secrets.providers.${token.provider} == {
+        source = "file";
+        mode = "singleValue";
+        path = "<gatewayTokenPath>";
+      };
+    "ok";
+
   secretProviderEval = moduleEval {
     config.secrets.providers.test-file = {
       source = "file";
@@ -359,6 +386,7 @@ in
     reloadDefaultCheck
     reloadNamedCheck
     reloadCustomDefaultCheck
+    templateAuthCheck
     secretProviderCheck
     secretRefPassthroughCheck
     runtimeProfileCheck

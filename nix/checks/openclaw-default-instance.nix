@@ -36,6 +36,7 @@ let
       services.reloadDefaultCheck
       services.reloadNamedCheck
       services.reloadCustomDefaultCheck
+      services.templateAuthCheck
       workspace.userSkillCheck
       workspace.namedSkillCheck
       workspace.caseSkillCheck

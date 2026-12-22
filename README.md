@@ -357,9 +357,9 @@ What I need you to do:
    - HEARTBEAT.md is managed only if you explicitly set `workspace.bootstrapFiles.heartbeat`
    - If ~/.openclaw/workspace already has files you want to keep, adopt them into the flake first (use copy/rsync that dereferences symlinks, e.g. `cp -L`)
 5. Help me create or connect the channel account I choose
-6. Set up secrets (bot token, provider key) - plain files at ~/.secrets/ are fine unless I already have a secret manager
+6. Keep gateway and bot tokens and provider keys outside the flake. Use private files and absolute paths. For a local macOS app connection, follow the shared environment setup in the macOS section.
 7. Check the pinned OpenClaw memory schema before configuring local memory. Offer `memory.backend = "qmd"` only on legacy schemas that accept it; newer releases retired QMD backend integration
-8. Fill in the template placeholders and run home-manager switch
+8. Fill in the template placeholders. If Home Manager is missing, build and activate the template's Home Manager configuration as described in Manual setup. Otherwise run home-manager switch.
 9. Verify end-to-end: package builds, service is running, gateway health works, legacy QMD works if enabled, and the bot/channel responds if configured
 
 My setup:
@@ -387,7 +387,59 @@ reason to diverge.
 <details>
 <summary><strong>Option 2: Manual setup</strong></summary>
 
+Keep the gateway token in a private file outside your flake. If you need a new
+token, run this once on the gateway host. If OpenSSL is missing, enter
+`nix shell nixpkgs#openssl` first.
+
+```bash
+(
+  umask 077
+  set -C
+  mkdir -p "$HOME/.secrets" &&
+    gateway_token=$(openssl rand -hex 32) &&
+    printf '%s\n' "$gateway_token" > "$HOME/.secrets/openclaw-gateway"
+)
+```
+
+Replace `<gatewayTokenPath>` with the absolute path to this file as a quoted
+string. Use a regular file containing just the token. The file provider
+rejects symlinks. Make the Home Manager user the owner and restrict access
+to that user (mode `0600` or `0400`).
+
+If you previously put a token in your flake, use a fresh token in the file.
+Older Nix store paths can still contain the original value. Apply the updated
+configuration, [restart the gateway](#commands) and verify that the old token
+is rejected before reconnecting clients. Restart after future token rotations
+too, since replacing a file at the same path leaves the running gateway's
+active secrets unchanged.
+
+On a fresh system without the `home-manager` command, use these commands for
+the first **Apply** step below, after filling in the placeholders:
+
+```bash
+nix build ".#homeConfigurations.$(whoami).activationPackage"
+./result/activate
+```
+
+The template enables the Home Manager CLI for subsequent switches.
+
 ### macOS (Home Manager + launchd)
+
+**Connecting the native app locally?** OpenClaw.app 2026.12.17 cannot read
+a local gateway token from a file SecretRef. Before applying the template,
+remove `secrets.providers.gateway` and replace `gateway.auth.token` inside
+`programs.openclaw.config` with the following reference:
+
+```nix
+gateway.auth.token = { source = "env"; provider = "default"; id = "LOCAL_GATEWAY_TOKEN"; };
+```
+
+Supply the same token to both processes at runtime. For the gateway, put
+`LOCAL_GATEWAY_TOKEN=...` in the user's private `~/.openclaw/.env` (mode
+`0600`). For the app, use your secret manager to inject `LOCAL_GATEWAY_TOKEN`
+when launching `~/Applications/OpenClaw.app/Contents/MacOS/OpenClaw`. Finder
+doesn't inherit terminal exports. After rotation, restart the gateway and
+reopen the app with the new value. See [local authentication](https://docs.openclaw.ai/platforms/mac/bundled-gateway#local-authentication).
 
 1. Install Nix with flakes enabled.
 2. Create a local config:
@@ -402,10 +454,10 @@ reason to diverge.
      - Set `heartbeat = ./workspace/HEARTBEAT.md` only if you want Nix to manage `HEARTBEAT.md`
      - Put non-bootstrap workspace files in `programs.openclaw.workspace.files`, e.g. `files."LORE.md" = ./workspace/LORE.md`
      - Keep these files inside the flake, or make sure the Nix daemon can read them and traverse every parent directory.
-   - Provider secrets (Telegram/Discord tokens, Anthropic API key)
+   - Gateway auth as described above (or the template's token file for gateway-only use), Telegram token file path, Telegram user ID and [runtime references](#secrets-and-openclaw-exec-secretrefs) for provider keys
 4. Apply:
    ```bash
-   home-manager switch --flake .#<user>
+   home-manager switch --flake ".#$(whoami)"
    ```
 5. Verify:
    ```bash
@@ -429,10 +481,10 @@ The managed gateway delegates its cgroup for agent exec isolation. This requires
      - Set `heartbeat = ./workspace/HEARTBEAT.md` only if you want Nix to manage `HEARTBEAT.md`
      - Put non-bootstrap workspace files in `programs.openclaw.workspace.files`, e.g. `files."LORE.md" = ./workspace/LORE.md`
      - Keep these files inside the flake, or make sure the Nix daemon can read them and traverse every parent directory.
-   - Provider secrets (Telegram/Discord tokens, Anthropic API key)
+   - Paths to your gateway and Telegram token files, your Telegram user ID and any provider credentials as [runtime references](#secrets-and-openclaw-exec-secretrefs)
 4. Apply:
    ```bash
-   home-manager switch --flake .#<user>
+   home-manager switch --flake ".#$(whoami)"
    ```
 5. Verify:
    ```bash
@@ -751,8 +803,8 @@ files within configured workspaces.
 
 1. **Telegram bot token file** - create via [@BotFather](https://t.me/BotFather), set `channels.telegram.tokenFile`
 2. **Your Telegram user ID** - get from [@userinfobot](https://t.me/userinfobot), set `channels.telegram.allowFrom`
-3. **Gateway auth token** - set `gateway.auth.token` (or `OPENCLAW_GATEWAY_TOKEN`) for the local gateway
-4. **Provider API keys** - set via environment (e.g., `ANTHROPIC_API_KEY`) or `config.env.vars` (avoid secrets in store)
+3. **Gateway auth token** - point `gateway.auth.token` at a file SecretRef as in the template, or supply `OPENCLAW_GATEWAY_TOKEN` at runtime
+4. **Provider API keys** - use runtime environment variables (e.g., `ANTHROPIC_API_KEY`) or file SecretRefs. Literal values in `config.env.vars` go into the Nix store.
 
 That's it. Everything else has sensible defaults.
 
@@ -822,22 +874,31 @@ Nix with `config.home.homeDirectory`.
 
 ### Minimal config (single instance)
 
-The simplest setup:
+The examples below use private files in the Home Manager user's home
+directory. For an agenix-managed gateway token, set `symlink = false` and
+specify a `path` in a private runtime directory outside the agenix symlink
+tree. Use that same absolute path in `secrets.providers.gateway.path`.
+The agenix Home Manager module writes the file as the current user. With
+system-level agenix, set `owner` to the gateway user.
 
 ```nix
+{ config, ... }:
 {
   programs.openclaw = {
     enable = true;
     config = {
+      secrets.providers.gateway = {
+        source = "file";
+        mode = "singleValue";
+        path = "${config.home.homeDirectory}/.secrets/openclaw-gateway";
+      };
       gateway = {
         mode = "local";
-        auth = {
-          token = "<gatewayToken>"; # or set OPENCLAW_GATEWAY_TOKEN
-        };
+        auth.token = { source = "file"; provider = "gateway"; id = "value"; };
       };
 
       channels.telegram = {
-        tokenFile = "/run/agenix/telegram-bot-token"; # any file path works
+        tokenFile = "${config.home.homeDirectory}/.secrets/telegram-bot-token";
         allowFrom = [ 12345678 ];  # your Telegram user ID
       };
     };
@@ -851,9 +912,11 @@ Then: `home-manager switch --flake .#youruser`
 
 ### Sensible defaults config
 
-Uses `instances.default` to unlock per-group mention rules. If `instances` is set, you don't need `programs.openclaw.enable`.
+This example enables `instances.default` and sets per-group mention rules.
+Put Telegram sender IDs in the allowlists and group chat IDs in `groups`.
 
 ```nix
+{ config, pkgs, ... }:
 {
   programs.openclaw = {
     workspace.bootstrapFiles = {
@@ -865,20 +928,20 @@ Uses `instances.default` to unlock per-group mention rules. If `instances` is se
     };
 
     config = {
+      secrets.providers.gateway = {
+        source = "file";
+        mode = "singleValue";
+        path = "${config.home.homeDirectory}/.secrets/openclaw-gateway";
+      };
       gateway = {
         mode = "local";
-        auth = {
-          token = "<gatewayToken>"; # or set OPENCLAW_GATEWAY_TOKEN
-        };
+        auth.token = { source = "file"; provider = "gateway"; id = "value"; };
       };
 
       channels.telegram = {
-        tokenFile = "/run/agenix/telegram-bot-token";
-        allowFrom = [
-          12345678         # you (DM)
-          -1001234567890   # couples group (no @mention required)
-          -1002345678901   # noisy group (require @mention)
-        ];
+        tokenFile = "${config.home.homeDirectory}/.secrets/telegram-bot-token";
+        allowFrom = [ 12345678 ];
+        groupAllowFrom = [ 12345678 ];
         groups = {
           "*" = { requireMention = true; };
           "-1001234567890" = { requireMention = false; }; # couples group
