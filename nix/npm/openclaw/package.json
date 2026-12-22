@@ -9,6 +9,7 @@
     "@hono/node-server": "2.1.13",
     "@modelcontextprotocol/sdk": "1.32.3",
     "minimatch": "11.0.21",
+    "parse5": "8.1.1",
     "tar": "8.1.12",
     "undici@^8.0.0": "8.14.1",
     "ws": "8.23.4",
