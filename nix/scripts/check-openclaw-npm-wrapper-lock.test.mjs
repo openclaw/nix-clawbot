@@ -147,7 +147,7 @@ test("the shipped wrapper excludes MCP SDK versions with unsafe redirects", () =
 });
 
 const securityFloors = {
-  undici: [8, 12, 2], zod: [4, 6, 6], tar: [8, 1, 2],
+  undici: [8, 12, 2], zod: [4, 6, 6], tar: [8, 1, 2], parse5: [8, 1, 1],
   minimatch: [11, 0, 10], ws: [8, 23, 1], "@hono/node-server": [2, 1, 11],
 };
 
@@ -177,7 +177,7 @@ function assertPatchedRuntime(manifest, lock) {
   };
   const gateway = retained["node_modules/openclaw"];
   assert.ok(gateway, "the gateway must be present");
-  for (const name of ["ws", "minimatch"]) {
+  for (const name of ["ws", "minimatch", "parse5"]) {
     assert.ok(gateway.dependencies?.[name], `the gateway must declare ${name}`);
     assert.ok(resolve("node_modules/openclaw", name), `the gateway must resolve ${name}`);
   }
@@ -215,7 +215,7 @@ test("the gateway runtime retains patched dependency versions", () => {
 });
 
 function securityFixture({ legacy = false, nested = false } = {}) {
-  const dependencies = { ws: "8.22.0", minimatch: "10.2.6", "@openclaw/fs-safe": "0.28.2" };
+  const dependencies = { ws: "8.22.0", minimatch: "10.2.6", parse5: "8.0.1", "@openclaw/fs-safe": "0.28.2" };
   if (legacy) dependencies.tar = "7.5.22";
   const packages = {
     "node_modules/openclaw": { version: legacy ? "2026.11.6" : "2026.12.2", dependencies },
@@ -238,7 +238,7 @@ for (const legacy of [false, true]) {
       const { manifest, lock } = securityFixture({ legacy, nested });
       assertPatchedRuntime(manifest, lock);
     });
-    for (const name of ["tar", "ws", "minimatch"]) {
+    for (const name of ["tar", "ws", "minimatch", "parse5"]) {
       test(`${layout}: vulnerable ${name} is rejected even beside a patched copy`, () => {
         const { manifest, lock, root } = securityFixture({ legacy, nested });
         lock.packages[`${root}/${name}`] = { version: securityFloors[name].map((n, i) => i === 2 ? n - 1 : n).join(".") };
@@ -258,7 +258,7 @@ test("tar absence requires a declared and resolvable fs-safe archive backend", (
   }
 });
 
-for (const name of ["tar", "ws", "minimatch"]) {
+for (const name of ["tar", "ws", "minimatch", "parse5"]) {
   test(`missing ${name} dependency edges fail, including transitive fs-safe dependencies`, () => {
     const { manifest, lock, root } = securityFixture();
     lock.packages[`${root}/@openclaw/fs-safe`].dependencies = { [name]: "*" };

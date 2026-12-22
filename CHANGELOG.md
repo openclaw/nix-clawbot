@@ -7,6 +7,7 @@ Older repository history is available in git.
 ## Unreleased
 
 - Refresh Home Manager and bundled tools, including the Discrawl skill sync fix. Update the gateway to minimatch 11.0.21, Hono 4.13.28, ip-address 10.7.8, jwa 2.0.2 and lru-cache 11.6.6.
+- Update the npm gateway's HTML parser to parse5 8.1.1 to prevent a denial of service when parsing malformed Unicode ([GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84)).
 - Refresh Nixpkgs, Home Manager and bundled tools. Update private Node to 24.24.0, pnpm to 11.29.1 and 12.30.1, and the plugin compatibility checker to semver 7.8.6. Refresh gateway dependency overrides without changing the OpenClaw release.
 - Add an optional AgentRinse storage audit CLI and skill. Home Manager can now install skills supplied by a plugin package into each enabled instance.
 
