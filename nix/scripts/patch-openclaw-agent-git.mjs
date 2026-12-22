@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 // The container copies the host wrapper starting at line three. Keep host
-// paths on line two until upstream no longer requires a system date.
+// paths on line two so containers can resolve their own tools.
 const [, , dist, bin] = process.argv;
 assert.match(bin, /^\/[\w./+-]+$/);
 for (const tool of ["date", "timeout"]) fs.accessSync(path.join(bin, tool), fs.constants.X_OK);
@@ -17,7 +17,10 @@ function replace(before, after, count = 1) {
   source = source.replaceAll(before, () => after);
 }
 
-replace("command -p date +%s", "blame_date", 2);
+// The uptime clock shares one date fallback between the two deadline reads.
+const date = "command -p date +%s";
+const sharedFallback = source.includes(`read_blame_clock() { blame_now=$(${date}); }`);
+replace(date, "blame_date", sharedFallback ? 1 : 2);
 replace("$(command -p -v timeout)", "$blame_timeout_bin");
 const body = '\\n${AGENT_GIT_SHIM}';
 replace(body, `; blame_date() { ${bin}/date +%s; }; blame_timeout_bin=${bin}/timeout${body}`);

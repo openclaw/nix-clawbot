@@ -23,7 +23,7 @@ This repo ships a working Nix package for OpenClaw users, not just a pin mirror.
 - Downstream system repos should only choose hosts, secrets, accounts, and enabled plugins. If downstream needs bespoke scripts to make a plugin or harness work, prefer fixing this repo or `nix-openclaw-tools`.
 - Nix mode means Nix owns `openclaw.json`.
 - The pinned Gateway must supply Nix-aware plugin ownership, Control UI hardlink policy, Doctor install suppression, host Git wrapper installation and MCP OAuth issuer binding upstream. Verify these behaviors on the pinned source and installed package without fingerprinting unrelated chunks. Keep dependency integrity checks and test both read-only and leased OAuth access.
-- Bind only the host Git wrapper’s blame deadline to Nix coreutils. Containers copy the wrapper from line three and use their own tools. Remove this patch once the pinned release can bound partial-clone history lookup without system date (see [openclaw/openclaw#225166](https://github.com/openclaw/openclaw/pull/225166)).
+- Bind only the host Git wrapper’s blame deadline to Nix coreutils. Containers copy the wrapper from line three and use their own tools. [OpenClaw 2026.12.18](https://github.com/openclaw/openclaw/pull/225166) uses `/proc/uptime` when available. Keep the host bindings until the fallback clock and `timeout` both work without system tools.
 - Runtime config mutation belongs upstream in OpenClaw. Downstream patches here must be small, temporary, and removed after the pinned upstream release contains the fix.
 - Generated config options come from the upstream core schema.
 - Plugin-owned extension surfaces, such as `channels.<plugin-id>`, must remain accepted by the Home Manager module even when core does not type every plugin key.

@@ -1073,7 +1073,7 @@ Plugins are keyed by their declared `name`. If two plugins declare the same name
 
 ## Packaging & Updates
 
-The stable Gateway uses upstream Nix support. Only the Git wrapper needs a runtime patch, to find the deadline tools for partial-clone blame on the host.
+The stable Gateway uses upstream Nix support. Its Git wrapper uses Nix coreutils for the partial-clone blame timeout and date fallback. Gateways with an uptime clock still prefer `/proc/uptime` where available.
 
 ### MCP OAuth credentials after upgrading
 
