@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.7.2";
   expectedIntegrity = "";
   packageName = "@openclaw/byteplus-provider";
-  version = "2026.12.18";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/byteplus-provider/-/byteplus-provider-2026.12.18.tgz";
-  npmIntegrity = "sha512-mdehw4X4zGcaPbRUYQcW11xQAUCOdaq0+93KGpCJwWvk4yrYqZVtUR1tyaICCN13I6WfpCwunFRNOFDtBrDMiw==";
-  npmShasum = "ab8a817cb6e0b6e6cc4c1330fa15ca88b5f308a9";
-  nixHash = "sha256-/ARCP82SlkoeoYC1TuFq/Ud4G64tJ20mB/z5nQ8BCY4=";
+  version = "2026.12.19";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/byteplus-provider/-/byteplus-provider-2026.12.19.tgz";
+  npmIntegrity = "sha512-34IMxsUvq3/ed90KOErASAgmViQDrAJEFqenz/kEBXFyGY9Y2ClaKicj8GNpOOFdeVbWqikMIxm/vbaJPK7e9Q==";
+  npmShasum = "48822bd9150b25e246cbfa484089ba26257f67cb";
+  nixHash = "sha256-GUYkbmvsMU/SEyIXDvxhcQv+NtUvzptRxgvdzcX08Mk=";
   dependencyMode = "none";
   manifestId = "byteplus";
-  openclawCompat = ">=2026.12.18";
-  peerOpenClaw = ">=2026.12.18";
+  openclawCompat = ">=2026.12.19";
+  peerOpenClaw = ">=2026.12.19";
   runtimeExtensions = [
     "./dist/index.js"
   ];

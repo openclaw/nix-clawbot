@@ -80,6 +80,7 @@
   slack = import ./slack.nix;
   slack-huddles = import ./slackHuddles.nix;
   sms = import ./sms.nix;
+  stencil = import ./stencil.nix;
   stepfun = import ./stepfun.nix;
   subq = import ./subq.nix;
   synology-chat = import ./synologyChat.nix;
