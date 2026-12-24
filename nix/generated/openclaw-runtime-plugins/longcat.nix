@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.8";
   expectedIntegrity = "";
   packageName = "@openclaw/longcat-provider";
-  version = "2026.12.19";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/longcat-provider/-/longcat-provider-2026.12.19.tgz";
-  npmIntegrity = "sha512-f2HNLkRRarcFeg+HX0cxvdAu3tGPYi1wna1VZK5o5xT13Ivjs406UN/igKMmCNcnXvPyqGywceH1VHUSqFOVAg==";
-  npmShasum = "7105d3b7ca2e66f3ebb3530fc8eb6aae4783a82d";
-  nixHash = "sha256-FxuiXdXSydQTSHo1UyuVO2s8EL7JcsGaPyNZyckg4Ew=";
+  version = "2026.12.20";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/longcat-provider/-/longcat-provider-2026.12.20.tgz";
+  npmIntegrity = "sha512-H0oLJPLh49o2EpCcrY0mK6DfUtc1fKUeuwAeucb2dL0FbDJyzwFbyHIE6FBLt0OCS8ux69SqJacc4UKuXXv0Rw==";
+  npmShasum = "dac91c639c9025ece1a22c3cb6437c02388387ed";
+  nixHash = "sha256-6dy4nn1fgPSjwB05Vj5wWGr57uqMh7y6nvzAsyqWYb0=";
   dependencyMode = "none";
   manifestId = "longcat";
-  openclawCompat = ">=2026.12.19";
-  peerOpenClaw = ">=2026.12.19";
+  openclawCompat = ">=2026.12.20";
+  peerOpenClaw = ">=2026.12.20";
   runtimeExtensions = [
     "./dist/index.js"
   ];

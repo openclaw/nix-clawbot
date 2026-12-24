@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.4.25";
   expectedIntegrity = "";
   packageName = "@openclaw/diagnostics-otel";
-  version = "2026.12.19";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/diagnostics-otel/-/diagnostics-otel-2026.12.19.tgz";
-  npmIntegrity = "sha512-2Ed7za7sAfip/a93J9UPKNmj4lyQrgmr3JdCn6S0fBLMuCtjqOiUZiFar6EXgfWbQaERGEBs+5jvFwTWnInX+g==";
-  npmShasum = "a9e6d531f7ecd5a5b26a46aa5e2e0175e93d37e7";
-  nixHash = "sha256-Mxvq96XbTFuYeQw2DWMwgBoNj5pJZLzDHyaeqMW1nOE=";
+  version = "2026.12.20";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/diagnostics-otel/-/diagnostics-otel-2026.12.20.tgz";
+  npmIntegrity = "sha512-v2TXAdII3IoY/qu6HG2edkpEa1aO4n5tLh/nSZ7DNrGdEQ1cmCaGwNwQCUm94hqoZrhNYB+ZRjxUFBdAn8niPA==";
+  npmShasum = "78e918b6e9426da164c9f4a0ef14956c4e0923b8";
+  nixHash = "sha256-MGUgMgrHeAEOBPHHBVKc2newJJ7dGp3flzaDf6j0P/c=";
   dependencyMode = "bundled";
   manifestId = "diagnostics-otel";
-  openclawCompat = ">=2026.12.19";
-  peerOpenClaw = ">=2026.12.19";
+  openclawCompat = ">=2026.12.20";
+  peerOpenClaw = ">=2026.12.20";
   runtimeExtensions = [
     "./dist/index.js"
   ];
