@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.12.16";
   expectedIntegrity = "";
   packageName = "@openclaw/stencil-provider";
-  version = "2026.12.19";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/stencil-provider/-/stencil-provider-2026.12.19.tgz";
-  npmIntegrity = "sha512-8glhn+L3LD71/bKsihqRp/t6nT1TjyOzMjXD53dg4zSBS4LvIpxduvp4nQ0KUfZfX/Ld/VGoCnmeF7vho9ZvcQ==";
-  npmShasum = "b049ce42a40b5edb86a674eb3df977ea7b814b00";
-  nixHash = "sha256-mkZ2dwBmYqLCjqx25rqiIYy2jGSA2qRH2a7sUDC1Lvo=";
+  version = "2026.12.20";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/stencil-provider/-/stencil-provider-2026.12.20.tgz";
+  npmIntegrity = "sha512-NP4BT47jAet5VaLLwv0Vsi2Ntzp4/ruGs/X9qARR4LCEgKfP9PBBiv4he5CyFf2gjiujad1xblWwyY79KYtOaQ==";
+  npmShasum = "96c3012d0dc438b09bddeaccc79bb8dec7d50dc0";
+  nixHash = "sha256-zoEgHudHHm7gX5KMWzw4gdeWnhmKNTXHUY0/x4GyYU4=";
   dependencyMode = "none";
   manifestId = "stencil";
-  openclawCompat = ">=2026.12.19";
-  peerOpenClaw = ">=2026.12.19";
+  openclawCompat = ">=2026.12.20";
+  peerOpenClaw = ">=2026.12.20";
   runtimeExtensions = [
     "./dist/index.js"
   ];

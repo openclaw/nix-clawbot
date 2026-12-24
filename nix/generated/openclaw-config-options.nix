@@ -1,4 +1,4 @@
-# Generated from upstream OpenClaw schema at rev 52db31dfe20cd9f0021df2f2d87cd6956f94a407. DO NOT EDIT.
+# Generated from upstream OpenClaw schema at rev 23b5b23cd946fc0ee2bdef0a5aed6b47a86b4ddd. DO NOT EDIT.
 # Generator: nix/scripts/generate-config-options.ts
 { lib }:
 let

@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.9.8";
   expectedIntegrity = "";
   packageName = "@openclaw/slack";
-  version = "2026.12.19";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/slack/-/slack-2026.12.19.tgz";
-  npmIntegrity = "sha512-0mEb6QTd5EwS+UixFO93wD92LeVh2Ql0joIb/EeOIcvqHT2W0OQaEdIwSv6QfJ57b50eTJcx77J0156I7Mg+RQ==";
-  npmShasum = "4905be657cdd6a5e0425d3cabdc0d50f6e57ddba";
-  nixHash = "sha256-2NyMI1ruPIYs1oq+Lu2GCnY8XdfdKb3auO322jUC5mQ=";
+  version = "2026.12.20";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/slack/-/slack-2026.12.20.tgz";
+  npmIntegrity = "sha512-0OksFGLSRY7OWlccutdF7xnDj+P2higA04q5jXu9FgmlKY9CzEq/YwUEZjw60/FVvLnecYtGPYG26pIvB7sqCA==";
+  npmShasum = "d68813fbf270fd88a1deab129dae5fdd1e7486a6";
+  nixHash = "sha256-0KkZuEbPaAQntRU9U028egZoy4oSd6qeR25KjpY9ESk=";
   dependencyMode = "bundled";
   manifestId = "slack";
-  openclawCompat = ">=2026.12.19";
-  peerOpenClaw = ">=2026.12.19";
+  openclawCompat = ">=2026.12.20";
+  peerOpenClaw = ">=2026.12.20";
   runtimeExtensions = [
     "./dist/index.js"
   ];

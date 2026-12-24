@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.10.8";
   expectedIntegrity = "";
   packageName = "@openclaw/particle-provider";
-  version = "2026.12.19";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/particle-provider/-/particle-provider-2026.12.19.tgz";
-  npmIntegrity = "sha512-oPu+IayHsxpWvJc8f8ABKpOnw8x39D66awawcQrMiMs0QpiRdH80HkhOLCXRxk/nF/xOEfcHQ12SdG/yklpImQ==";
-  npmShasum = "40e1a1cba39a22594f55432476e3de0b8613d7b4";
-  nixHash = "sha256-n/dRk5EOG9Ia9nfDlDcyBsj2hlVS2toy2a5yLMI2v+s=";
+  version = "2026.12.20";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/particle-provider/-/particle-provider-2026.12.20.tgz";
+  npmIntegrity = "sha512-A0Um6n69vvbetwey0V/AsVheUub7AXPlazS8ggrayrkEKnZBr6gCFk24Ujs4ikkTyUgJKx95ULcXFzUk/bsxaQ==";
+  npmShasum = "262d106d3adc6b1faea927ab6ef78fb19713bcd6";
+  nixHash = "sha256-quXKTJ7Nu/CLIhIUEO+76urCJr+LlrMo7BOL9NBnv8E=";
   dependencyMode = "none";
   manifestId = "particle";
-  openclawCompat = ">=2026.12.19";
-  peerOpenClaw = ">=2026.12.19";
+  openclawCompat = ">=2026.12.20";
+  peerOpenClaw = ">=2026.12.20";
   runtimeExtensions = [
     "./dist/index.js"
   ];
