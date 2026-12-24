@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.8";
   expectedIntegrity = "";
   packageName = "@openclaw/groq-provider";
-  version = "2026.12.18";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/groq-provider/-/groq-provider-2026.12.18.tgz";
-  npmIntegrity = "sha512-QNRw3+vn7l6SXLOdTht/4CYaqquWuOBVgMI46LyfqvReSmgEN/tMWA45yhI0O39PQuXb4Q9yw+dSwLvV9LTOOA==";
-  npmShasum = "c919b4f2634fc975a187f542896c8a56fb564c31";
-  nixHash = "sha256-ujSa1MFvl1hYvQlJTEJlZHJVvWdaEeIC9pJylNoIQlw=";
+  version = "2026.12.19";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/groq-provider/-/groq-provider-2026.12.19.tgz";
+  npmIntegrity = "sha512-/WK2qdJLSz6p94YojJHHy/nw5qvpx0LkKglXcMcFDUGjrOlOXs5YI0FR2y1HU6BKs34gg01N8FARfu1QhzzBpA==";
+  npmShasum = "342f87763cc74e2e005be80a99206b1ba48d3857";
+  nixHash = "sha256-0bfoudotFDR5JCPwymdI5aQ6ZFkTN2JW5ywjrEuVY2w=";
   dependencyMode = "none";
   manifestId = "groq";
-  openclawCompat = ">=2026.12.18";
-  peerOpenClaw = ">=2026.12.18";
+  openclawCompat = ">=2026.12.19";
+  peerOpenClaw = ">=2026.12.19";
   runtimeExtensions = [
     "./dist/index.js"
   ];
